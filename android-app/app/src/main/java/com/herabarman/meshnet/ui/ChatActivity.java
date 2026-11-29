@@ -53,6 +53,12 @@ public class ChatActivity extends AppCompatActivity {
     @SuppressLint("ClickableViewAccessibility")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        engine = MeshEngineManager.getInstance();
+        engine.init(this);
+        boolean deepBlue = engine.getConfig().isDeepBlueTheme();
+        if (deepBlue) {
+            setTheme(R.style.Theme_MeshNet_DeepBlue);
+        }
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_chat);
 
@@ -62,17 +68,19 @@ public class ChatActivity extends AppCompatActivity {
             return;
         }
 
-        engine = MeshEngineManager.getInstance();
         engine.knowUser(peerId);
 
         MaterialToolbar toolbar = findViewById(R.id.chat_toolbar);
+        if (deepBlue) {
+            toolbar.setBackgroundColor(getColor(R.color.mesh_deep_blue_primary));
+        }
         toolbar.setTitle(peerId);
         toolbar.setSubtitle(R.string.subtitle_e2e_pq);
         toolbar.setNavigationOnClickListener(v -> finish());
 
         rvMessages = findViewById(R.id.rv_messages);
         rvMessages.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new MessageAdapter();
+        adapter = new MessageAdapter(deepBlue);
         rvMessages.setAdapter(adapter);
 
         etMessage = findViewById(R.id.et_chat_input);

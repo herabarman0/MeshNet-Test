@@ -17,13 +17,19 @@ public class SettingsActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        MeshEngineManager engine = MeshEngineManager.getInstance();
+        engine.init(this);
+        MeshConfigStore cfg = engine.getConfig();
+        if (cfg.isDeepBlueTheme()) {
+            setTheme(R.style.Theme_MeshNet_DeepBlue);
+        }
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);
 
-        MeshEngineManager engine = MeshEngineManager.getInstance();
-        MeshConfigStore cfg = engine.getConfig();
-
         MaterialToolbar toolbar = findViewById(R.id.settings_toolbar);
+        if (cfg.isDeepBlueTheme()) {
+            toolbar.setBackgroundColor(getColor(R.color.mesh_deep_blue_primary));
+        }
         toolbar.setNavigationOnClickListener(v -> finish());
 
         EditText etUserId = findViewById(R.id.et_user_id);
@@ -42,12 +48,14 @@ public class SettingsActivity extends AppCompatActivity {
         SwitchMaterial swMiniApps = findViewById(R.id.sw_mini_apps);
         SwitchMaterial swSignedMiniApps = findViewById(R.id.sw_signed_mini_apps);
         SwitchMaterial swDirect = findViewById(R.id.sw_direct);
+        SwitchMaterial swDeepBlue = findViewById(R.id.sw_deep_blue_theme);
         SwitchMaterial swBgService = findViewById(R.id.sw_bg_service);
 
         etUserId.setText(cfg.getUserId());
         etServerUrl.setText(cfg.getServerUrl());
         etSpillBudget.setText(String.valueOf(cfg.getSpillBudgetBytesPerSec()));
 
+        swDeepBlue.setChecked(cfg.isDeepBlueTheme());
         swDtn.setChecked(cfg.isDtnEnabled());
         swAdaptive.setChecked(cfg.isAdaptiveEnabled());
         swBulk.setChecked(cfg.isBulkEnabled());
@@ -84,6 +92,7 @@ public class SettingsActivity extends AppCompatActivity {
             cfg.setSignedMiniAppsEnabled(swSignedMiniApps.isChecked());
             cfg.setDirectEnabled(swDirect.isChecked());
             cfg.setBackgroundServiceEnabled(swBgService.isChecked());
+            cfg.setUiTheme(swDeepBlue.isChecked() ? "deep_blue" : "teal");
 
             engine.restartMesh();
             Toast.makeText(this, R.string.toast_options_applied, Toast.LENGTH_SHORT).show();

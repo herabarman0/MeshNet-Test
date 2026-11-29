@@ -4,11 +4,17 @@ export interface AndroidFileEntry {
   path: string;
   name: string;
   folder: string;
-  language: 'java' | 'xml' | 'gradle' | 'properties' | 'md' | 'pro';
+  language: 'java' | 'xml' | 'gradle' | 'properties' | 'md' | 'pro' | 'yml';
   content: string;
 }
 
 const rawModules = import.meta.glob('/android-app/**/*', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
+const rawWorkflowModules = import.meta.glob('/android-app/.github/**/*', {
   query: '?raw',
   import: 'default',
   eager: true,
@@ -20,10 +26,14 @@ function detectLanguage(path: string): AndroidFileEntry['language'] {
   if (path.endsWith('.gradle')) return 'gradle';
   if (path.endsWith('.properties')) return 'properties';
   if (path.endsWith('.pro')) return 'pro';
+  if (path.endsWith('.yml') || path.endsWith('.yaml')) return 'yml';
   return 'md';
 }
 
-export const androidProjectFiles: AndroidFileEntry[] = Object.entries(rawModules)
+export const androidProjectFiles: AndroidFileEntry[] = Object.entries({
+  ...rawModules,
+  ...rawWorkflowModules,
+})
   .map(([fullPath, content]) => {
     const cleanPath = fullPath.replace(/^\/android-app\//, '');
     const parts = cleanPath.split('/');

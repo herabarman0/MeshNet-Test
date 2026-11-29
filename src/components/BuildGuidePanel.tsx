@@ -35,6 +35,10 @@ export const BuildGuidePanel: React.FC = () => {
             <span className="font-semibold text-slate-900">অফলাইন পরীক্ষা:</span>{' '}
             দুইটি বা তার বেশি Android ফোনে (API 26+) অ্যাপটি ইনস্টল করে Wi-Fi ও মোবাইল ডেটা বন্ধ রেখে Bluetooth, Location এবং Nearby Devices অনুমতি দিন—স্বয়ংক্রিয়ভাবে কাছের ফোন যুক্ত হয়ে E2E এনক্রিপ্টেড মেসেজ আদান-প্রদান শুরু হবে।
           </li>
+          <li>
+            <span className="font-semibold text-slate-900">GitHub Actions দিয়ে অটোমেটিক APK বিল্ড:</span>{' '}
+            প্রজেক্টটিতে <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">.github/workflows/build-android.yml</code> যুক্ত করা আছে। GitHub-এ push করলেই JDK 17 ও Gradle 8.7 দিয়ে স্বয়ংক্রিয়ভাবে <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">app-debug.apk</code> এবং <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">app-release-unsigned.apk</code> তৈরি হয়ে Actions Artifacts-এ ডাউনলোডের জন্য পাওয়া যাবে।
+          </li>
         </ol>
       </div>
 

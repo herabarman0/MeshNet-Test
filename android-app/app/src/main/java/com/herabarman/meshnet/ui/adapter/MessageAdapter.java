@@ -25,6 +25,15 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
 
     private final List<ChatMessage> items = new ArrayList<>();
     private final SimpleDateFormat timeFmt = new SimpleDateFormat("HH:mm", Locale.getDefault());
+    private final boolean deepBlue;
+
+    public MessageAdapter() {
+        this(false);
+    }
+
+    public MessageAdapter(boolean deepBlue) {
+        this.deepBlue = deepBlue;
+    }
 
     public void submitList(List<ChatMessage> list) {
         items.clear();
@@ -42,7 +51,7 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
     @Override
     public void onBindViewHolder(@NonNull MessageVH holder, int position) {
         ChatMessage msg = items.get(position);
-        holder.bind(msg, timeFmt);
+        holder.bind(msg, timeFmt, deepBlue);
     }
 
     @Override
@@ -68,14 +77,15 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
             tvMeta = itemView.findViewById(R.id.tv_msg_meta);
         }
 
-        void bind(ChatMessage msg, SimpleDateFormat fmt) {
+        void bind(ChatMessage msg, SimpleDateFormat fmt, boolean deepBlue) {
             ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) bubble.getLayoutParams();
             if (msg.isOutgoing()) {
                 ((android.widget.LinearLayout) container).setGravity(android.view.Gravity.END);
+                int outBg = deepBlue ? R.drawable.bg_bubble_out_blue : R.drawable.bg_bubble_out;
                 bubble.setBackgroundResource(msg.getType() == ChatMessage.Type.SOS
-                        ? R.drawable.bg_sos_card : R.drawable.bg_bubble_out);
+                        ? R.drawable.bg_sos_card : outBg);
                 tvText.setTextColor(Color.WHITE);
-                tvMeta.setTextColor(Color.parseColor("#CCFBF1"));
+                tvMeta.setTextColor(Color.parseColor(deepBlue ? "#CBD5E1" : "#CCFBF1"));
                 lp.setMarginStart(64);
                 lp.setMarginEnd(0);
             } else {

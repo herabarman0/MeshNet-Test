@@ -38,6 +38,12 @@
                 android:hint="alice" />
 
             <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/sw_deep_blue_theme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="চোখের আরামদায়ক ডিপ নীল থিম (Deep Blue Theme)" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
                 android:id="@+id/sw_bg_service"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

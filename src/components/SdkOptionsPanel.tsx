@@ -8,7 +8,7 @@ interface SdkOptionsPanelProps {
 }
 
 const OPTION_METADATA: {
-  key: keyof Omit<MeshOptionsState, 'spillBudgetBytesPerSec'>;
+  key: keyof Omit<MeshOptionsState, 'spillBudgetBytesPerSec' | 'uiTheme'>;
   title: string;
   desc: string;
 }[] = [
@@ -99,6 +99,9 @@ opt.miniApps = ${options.miniApps};
 opt.signedMiniApps = ${options.signedMiniApps};
 opt.direct = ${options.direct};
 
+// UI Theme Preference ("teal" or "deep_blue")
+configStore.setUiTheme("${options.uiTheme}");
+
 MeshNet mesh = MeshNet.start(this, me, listener, null, null, opt);`;
 
   const handleCopy = () => {
@@ -132,6 +135,41 @@ MeshNet mesh = MeshNet.start(this, me, listener, null, null, opt);`;
           </div>
         </div>
 
+        <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-4 bg-slate-50/60">
+          <div>
+            <div className="text-sm font-medium text-slate-900">
+              UI Theme Option (চোখের আরামদায়ক কালার থিম)
+            </div>
+            <div className="text-xs text-slate-500 mt-0.5">
+              Choose between Teal Signal or soothing low-glare Deep Blue (#1E3A5F) across Android &amp; Studio.
+            </div>
+          </div>
+          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+            <button
+              type="button"
+              onClick={() => onChange({ ...options, uiTheme: 'teal' })}
+              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                options.uiTheme === 'teal'
+                  ? 'bg-teal-700 text-white'
+                  : 'text-slate-700 hover:text-slate-900'
+              }`}
+            >
+              Teal Signal
+            </button>
+            <button
+              type="button"
+              onClick={() => onChange({ ...options, uiTheme: 'deep_blue' })}
+              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                options.uiTheme === 'deep_blue'
+                  ? 'bg-[#1E3A5F] text-white'
+                  : 'text-slate-700 hover:text-slate-900'
+              }`}
+            >
+              Deep Blue
+            </button>
+          </div>
+        </div>
+
         {OPTION_METADATA.map((item) => {
           const checked = options[item.key];
           return (
@@ -147,7 +185,9 @@ MeshNet mesh = MeshNet.start(this, me, listener, null, null, opt);`;
                 type="checkbox"
                 checked={checked}
                 onChange={(e) => onChange({ ...options, [item.key]: e.target.checked })}
-                className="w-4 h-4 accent-teal-700 shrink-0"
+                className={`w-4 h-4 shrink-0 ${
+                  options.uiTheme === 'deep_blue' ? 'accent-[#1E3A5F]' : 'accent-teal-700'
+                }`}
               />
             </label>
           );

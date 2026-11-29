@@ -9,4 +9,9 @@
     <color name="mesh_text_secondary">#64748B</color>
     <color name="mesh_sos">#DC2626</color>
     <color name="mesh_warning">#D97706</color>
+
+    <!-- Soothing Deep Blue Theme Colors -->
+    <color name="mesh_deep_blue_primary">#1E3A5F</color>
+    <color name="mesh_deep_blue_primary_dark">#152943</color>
+    <color name="mesh_deep_blue_background">#EFF4F9</color>
 </resources>

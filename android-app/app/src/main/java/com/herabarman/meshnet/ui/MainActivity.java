@@ -33,6 +33,7 @@ public class MainActivity extends AppCompatActivity {
 
     private MeshEngineManager engine;
     private MaterialToolbar toolbar;
+    private boolean appliedDeepBlue;
 
     private final ActivityResultLauncher<String[]> permissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), result -> {
@@ -42,13 +43,19 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        engine = MeshEngineManager.getInstance();
+        engine.init(this);
+        appliedDeepBlue = engine.getConfig().isDeepBlueTheme();
+        if (appliedDeepBlue) {
+            setTheme(R.style.Theme_MeshNet_DeepBlue);
+        }
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        engine = MeshEngineManager.getInstance();
-        engine.init(this);
-
         toolbar = findViewById(R.id.top_app_bar);
+        if (appliedDeepBlue) {
+            toolbar.setBackgroundColor(getColor(R.color.mesh_deep_blue_primary));
+        }
         setSupportActionBar(toolbar);
 
         BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
@@ -84,6 +91,14 @@ public class MainActivity extends AppCompatActivity {
 
         observeEngineState();
         requestMeshPermissionsAndStart();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (engine != null && engine.getConfig().isDeepBlueTheme() != appliedDeepBlue) {
+            recreate();
+        }
     }
 
     private void observeEngineState() {

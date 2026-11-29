@@ -358,8 +358,10 @@ Options: dtn=${options.dtn}, adaptive=${options.adaptive}, bulk=${options.bulk},
     }
   };
 
+  const isDeepBlue = options.uiTheme === 'deep_blue';
+
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+    <div className={`min-h-screen ${isDeepBlue ? 'bg-[#F0F4F8]' : 'bg-slate-50'} text-slate-900 flex flex-col transition-colors`}>
       {/* Strict 3-Zone Top Bar */}
       <header className="bg-white border-b border-slate-200 px-6 py-3.5 flex items-center justify-between gap-8 sticky top-0 z-30">
         <a
@@ -388,7 +390,9 @@ Options: dtn=${options.dtn}, adaptive=${options.adaptive}, bulk=${options.bulk},
               onClick={() => setView(item.id)}
               className={`whitespace-nowrap shrink-0 transition-colors pb-0.5 border-b-2 ${
                 view === item.id
-                  ? 'text-teal-700 border-teal-700'
+                  ? isDeepBlue
+                    ? 'text-[#1E3A5F] border-[#1E3A5F]'
+                    : 'text-teal-700 border-teal-700'
                   : 'text-slate-600 border-transparent hover:text-slate-900'
               }`}
             >
@@ -402,7 +406,11 @@ Options: dtn=${options.dtn}, adaptive=${options.adaptive}, bulk=${options.bulk},
             type="button"
             onClick={handleDownloadZip}
             disabled={downloading}
-            className="px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0 flex items-center gap-2"
+            className={`px-4 py-2 text-xs font-semibold text-white rounded-lg transition-colors whitespace-nowrap shrink-0 flex items-center gap-2 ${
+              isDeepBlue
+                ? 'bg-[#1E3A5F] hover:bg-[#162D4A]'
+                : 'bg-teal-700 hover:bg-teal-800'
+            }`}
           >
             <Download className="w-4 h-4" />
             <span>{downloading ? 'Packaging...' : 'Download Project ZIP'}</span>
@@ -426,7 +434,9 @@ Options: dtn=${options.dtn}, adaptive=${options.adaptive}, bulk=${options.bulk},
             onClick={() => setView(item.id)}
             className={`px-3 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap shrink-0 ${
               view === item.id
-                ? 'bg-teal-700 text-white'
+                ? isDeepBlue
+                  ? 'bg-[#1E3A5F] text-white'
+                  : 'bg-teal-700 text-white'
                 : 'bg-slate-100 text-slate-700'
             }`}
           >
@@ -437,8 +447,8 @@ Options: dtn=${options.dtn}, adaptive=${options.adaptive}, bulk=${options.bulk},
 
       {/* Main Content Container */}
       <main className="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
-        {/* Clean Unboxed Metadata Strip */}
-        <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-slate-200 pb-4">
+        {/* Clean Unboxed Metadata Strip + Workspace Theme Option */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
           <div>
             <h1 className="text-2xl font-bold text-slate-900 tracking-tight font-display">
               MeshNet Offline Android App
@@ -455,13 +465,43 @@ Options: dtn=${options.dtn}, adaptive=${options.adaptive}, bulk=${options.bulk},
               <span className="tabular-nums">{androidProjectFiles.length} Source Files</span>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={() => setView('source')}
-            className="text-xs font-semibold text-teal-700 hover:text-teal-800 whitespace-nowrap shrink-0"
-          >
-            Browse Java &amp; XML Source →
-          </button>
+
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="flex items-center gap-1 p-1 bg-slate-200/70 rounded-lg">
+              <button
+                type="button"
+                onClick={() => setOptions((prev) => ({ ...prev, uiTheme: 'teal' }))}
+                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                  !isDeepBlue
+                    ? 'bg-white text-slate-900 shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Teal Theme
+              </button>
+              <button
+                type="button"
+                onClick={() => setOptions((prev) => ({ ...prev, uiTheme: 'deep_blue' }))}
+                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                  isDeepBlue
+                    ? 'bg-[#1E3A5F] text-white shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Deep Blue
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setView('source')}
+              className={`text-xs font-semibold whitespace-nowrap shrink-0 ${
+                isDeepBlue ? 'text-[#1E3A5F] hover:text-[#152943]' : 'text-teal-700 hover:text-teal-800'
+              }`}
+            >
+              Browse Java &amp; XML Source →
+            </button>
+          </div>
         </div>
 
         {view === 'app' && (

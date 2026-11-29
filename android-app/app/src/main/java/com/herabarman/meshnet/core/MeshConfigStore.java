@@ -26,6 +26,7 @@ public class MeshConfigStore {
     private static final String KEY_DIRECT_UDP = "opt_direct";
     private static final String KEY_SERVER_URL = "opt_server_url";
     private static final String KEY_BG_SERVICE = "opt_bg_service";
+    private static final String KEY_UI_THEME = "ui_theme";
 
     private final SharedPreferences prefs;
 
@@ -98,4 +99,13 @@ public class MeshConfigStore {
 
     public boolean isBackgroundServiceEnabled() { return prefs.getBoolean(KEY_BG_SERVICE, true); }
     public void setBackgroundServiceEnabled(boolean v) { prefs.edit().putBoolean(KEY_BG_SERVICE, v).apply(); }
+
+    public String getUiTheme() { return prefs.getString(KEY_UI_THEME, "teal"); }
+    public void setUiTheme(String theme) {
+        prefs.edit().putString(KEY_UI_THEME, "deep_blue".equals(theme) ? "deep_blue" : "teal").apply();
+    }
+
+    public boolean isDeepBlueTheme() {
+        return "deep_blue".equals(getUiTheme());
+    }
 }

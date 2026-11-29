@@ -38,6 +38,12 @@ public class GroupChatActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        engine = MeshEngineManager.getInstance();
+        engine.init(this);
+        boolean deepBlue = engine.getConfig().isDeepBlueTheme();
+        if (deepBlue) {
+            setTheme(R.style.Theme_MeshNet_DeepBlue);
+        }
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_group_chat);
 
@@ -48,9 +54,10 @@ public class GroupChatActivity extends AppCompatActivity {
             return;
         }
 
-        engine = MeshEngineManager.getInstance();
-
         MaterialToolbar toolbar = findViewById(R.id.group_toolbar);
+        if (deepBlue) {
+            toolbar.setBackgroundColor(getColor(R.color.mesh_deep_blue_primary));
+        }
         toolbar.setTitle(groupName != null ? groupName : groupId);
         toolbar.setSubtitle("ID: " + groupId);
         toolbar.setNavigationOnClickListener(v -> finish());
