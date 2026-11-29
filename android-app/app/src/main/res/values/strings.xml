@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MeshNet</string>
+    <string name="title_chats">চ্যাট (Mesh)</string>
+    <string name="title_groups">গ্রুপ ও চ্যানেল</string>
+    <string name="title_alerts">জরুরি সতর্কতা</string>
+    <string name="title_peers">কাছের ফোন ও পরিচয়</string>
+    <string name="title_tools">টুলস ও ডায়াগনস্টিক</string>
+
+    <string name="subtitle_mesh_active">অফলাইন মেশ চালু · %1$s</string>
+    <string name="subtitle_mesh_stopped">মেশ বন্ধ</string>
+    <string name="subtitle_e2e_pq">Double Ratchet + ML-KEM-768 সুরক্ষিত</string>
+
+    <string name="notif_mesh_running_title">MeshNet চলছে</string>
+    <string name="notif_mesh_running_body">ইন্টারনেট ছাড়াই কাছের ফোনের মেসেজ বহন করছে</string>
+    <string name="channel_service_name">Mesh Background Service</string>
+    <string name="channel_service_desc">অফলাইন মেশ নেটওয়ার্ক চালু রাখে</string>
+    <string name="channel_alerts_name">Emergency Mesh Alerts</string>
+    <string name="channel_alerts_desc">জরুরি SOS ও দুর্যোগ সতর্কতা</string>
+
+    <string name="toast_mesh_started">অফলাইন মেশ চালু হয়েছে</string>
+    <string name="toast_sos_sent">SOS জরুরি মেসেজ পাঠানো হয়েছে</string>
+    <string name="toast_alert_broadcast">সতর্কতা মেশে সম্প্রচারিত হয়েছে</string>
+    <string name="toast_card_copied">Contact Card কপি হয়েছে</string>
+    <string name="toast_contact_added">নতুন কন্টাক্ট যোগ হয়েছে</string>
+    <string name="toast_identity_revoked">আইডেন্টিটি বাতিল নথি তৈরি (%1$d bytes)</string>
+    <string name="toast_member_added">সদস্য যোগ করা হয়েছে</string>
+    <string name="toast_lost_armed">হারানো ফোন সুরক্ষা সক্রিয় হয়েছে</string>
+    <string name="toast_options_applied">অপশন সংরক্ষিত ও মেশ রিস্টার্ট হয়েছে</string>
+
+    <string name="title_start_offline_chat">নতুন অফলাইন চ্যাট</string>
+    <string name="hint_enter_peer_id">ইউজার আইডি লিখুন (যেমন: bob)</string>
+    <string name="action_open_chat">চ্যাট খুলুন</string>
+    <string name="action_accept">গ্রহণ করুন</string>
+    <string name="action_revoke">বাতিল করুন</string>
+    <string name="action_add_member">সদস্য যোগ</string>
+    <string name="action_create_group">গ্রুপ তৈরি</string>
+    <string name="action_create_channel">চ্যানেল তৈরি</string>
+    <string name="action_join_channel">চ্যানেলে যোগ</string>
+    <string name="action_add_contact">Contact Card যোগ</string>
+    <string name="action_revoke_identity">আমার কী বাতিল</string>
+    <string name="action_revoke_peer_key">এই কন্টাক্টের কী বাতিল করুন</string>
+
+    <string name="hint_group_name">গ্রুপের নাম</string>
+    <string name="hint_channel_name">চ্যানেলের নাম</string>
+    <string name="hint_paste_contact_card">অন্যের Contact Card পেস্ট করুন</string>
+
+    <string name="label_photo_received">[সংকুচিত ছবি]</string>
+    <string name="label_photo_sending">ছবি পাঠানো হচ্ছে...</string>
+    <string name="label_file_received">[ফাইল %1$d KB]</string>
+    <string name="label_large_sending">বড় ফাইল (%1$d KB)...</string>
+    <string name="label_blob_sending">ফাইল (%1$d KB)...</string>
+    <string name="label_key_revoked">নিরাপত্তা সতর্কতা: কী বাতিল বা পরিবর্তিত</string>
+    <string name="label_peer_nearby">সরাসরি মেশ সংযোগ</string>
+    <string name="label_peer_dtn">অপেক্ষমাণ / DTN রিলে</string>
+    <string name="label_members_count">সদস্য: %1$d জন</string>
+    <string name="label_my_fingerprint">আমার ফিঙ্গারপ্রিন্ট: %1$s</string>
+    <string name="label_no_sightings">এখনো কোনো লোকেশন পাওয়া যায়নি</string>
+
+    <string name="title_accept_new_key">নতুন কী যাচাই করুন</string>
+    <string name="msg_accept_new_key">এই ব্যবহারকারীর কী পরিবর্তিত হয়েছে। যাচাই করে নিশ্চিত হলে গ্রহণ করুন।</string>
+    <string name="msg_revoke_identity_confirm">আপনার বর্তমান পরিচয় কী চিরতরে বাতিল ঘোষণা করবেন?</string>
+    <string name="title_lost_command_received">হারানো ফোন নির্দেশ</string>
+    <string name="title_anti_stalking_warning">অ্যান্টি-স্টকিং সতর্কতা</string>
+    <string name="default_sos_text">জরুরি সাহায্য প্রয়োজন!</string>
+    <string name="empty_chats_hint">কাছের ফোন স্বয়ংক্রিয়ভাবে খুঁজছে...\nউপরে + চেপে সরাসরি ইউজার আইডি যোগ করুন।</string>
+</resources>

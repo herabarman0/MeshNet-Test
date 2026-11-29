@@ -1,0 +1,2 @@
+-keep class com.herabarman.meshnet.** { *; }
+-dontwarn com.herabarman.meshnet.**

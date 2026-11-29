@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <Spinner
+        android:id="@+id/sp_alert_type"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <EditText
+        android:id="@+id/et_alert_area"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="এলাকার নাম (যেমন: সিলেট সদর)" />
+
+    <EditText
+        android:id="@+id/et_alert_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="জরুরি সতর্কতা বার্তা লিখুন..." />
+
+    <Button
+        android:id="@+id/btn_broadcast_alert"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/mesh_sos"
+        android:text="মেশে সতর্কতা পাঠান"
+        android:textColor="@android:color/white" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_alerts"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_weight="1" />
+</LinearLayout>

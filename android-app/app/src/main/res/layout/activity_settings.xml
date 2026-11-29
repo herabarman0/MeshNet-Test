@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/mesh_background">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/settings_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/mesh_primary"
+        app:navigationIcon="@android:drawable/ic_media_previous"
+        app:title="MeshNet.Options (SDK v1.0.1)"
+        app:titleTextColor="@android:color/white" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="নিজের ইউজার আইডি (me)"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/et_user_id"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="alice" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/sw_bg_service"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ব্যাকগ্রাউন্ড MeshService চালু রাখুন" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/sw_dtn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="DTN ডেটা মিউল (opt.dtn)" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/sw_adaptive"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="স্মার্ট রাউটিং ও ব্যাটারি (opt.adaptive)" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/sw_bulk"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="বড় ফাইলের দ্রুত পথ (opt.bulk)" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/sw_spill"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ভিড় সুরক্ষা ওভারফ্লো (opt.spill)" />
+
+            <EditText
+                android:id="@+id/et_spill_budget"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="spillBudgetBytesPerSec (40000)"
+                android:inputType="number" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/sw_wifi_channel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Wi-Fi UDP চ্যানেল 47474 (opt.wifiChannel)" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/sw_wifi_direct"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Wi-Fi Direct 47475 (opt.wifiDirectChannel)" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/sw_mask_traffic"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="মেসেজ দৈর্ঘ্য প্যাডিং (opt.maskTraffic)" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/sw_enhance_photos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ছবি ধারালো করুন (opt.enhanceReceivedPhotos)" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/sw_lost_phone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="হারানো ফোন খোঁজা (opt.lostPhone)" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/sw_mini_apps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="মিনি-অ্যাপ হোস্ট (opt.miniApps)" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/sw_signed_mini_apps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="শুধু সই করা মিনি-অ্যাপ (opt.signedMiniApps)" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/sw_direct"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="অনলাইন সরাসরি UDP (opt.direct)" />
+
+            <EditText
+                android:id="@+id/et_server_url"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="ঐচ্ছিক সার্ভার URL (খালি রাখলে ১০০% অফলাইন)" />
+
+            <Button
+                android:id="@+id/btn_save_apply_options"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="সংরক্ষণ ও রিস্টার্ট করুন" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
