@@ -12,7 +12,7 @@
         android:layout_height="?attr/actionBarSize"
         android:background="@color/mesh_primary"
         app:navigationIcon="@android:drawable/ic_media_previous"
-        app:title="MeshNet.Options (SDK v1.0.1)"
+        app:title="MeshNet.Options (SDK v1.0.2)"
         app:titleTextColor="@android:color/white" />
 
     <ScrollView

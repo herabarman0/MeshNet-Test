@@ -17,7 +17,7 @@ export const BuildGuidePanel: React.FC = () => {
         <ol className="space-y-4 text-sm text-slate-700 list-decimal list-inside">
           <li>
             <span className="font-semibold text-slate-900">ZIP ডাউনলোড ও আনজিপ করুন:</span>{' '}
-            উপরে ডানদিকের <span className="font-medium text-teal-700">Download Project ZIP</span> বাটনে ক্লিক করে <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">MeshNet-Android-v1.0.1.zip</code> নামিয়ে আনজিপ করুন।
+            উপরে ডানদিকের <span className="font-medium text-teal-700">Download Project ZIP</span> বাটনে ক্লিক করে <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">MeshNet-Android-v1.0.2.zip</code> নামিয়ে আনজিপ করুন।
           </li>
           <li>
             <span className="font-semibold text-slate-900">Android Studio-তে ওপেন করুন:</span>{' '}
@@ -29,7 +29,7 @@ export const BuildGuidePanel: React.FC = () => {
             <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">https://maven.pkg.github.com/herabarman0/meshnet-lite</code>{' '}
             এবং <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">app/build.gradle</code> ফাইলে{' '}
             <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">
-              implementation &quot;com.herabarman.meshnet:meshnet-coreengine-android:1.0.1&quot;
+              implementation &quot;com.herabarman.meshnet:meshnet-coreengine-android:1.0.2&quot;
             </code>{' '}
             যুক্ত করা আছে। লোকাল বিল্ডের জন্য আপনার কম্পিউটারের{' '}
             <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">~/.gradle/gradle.properties</code> ফাইলে{' '}
@@ -49,7 +49,7 @@ export const BuildGuidePanel: React.FC = () => {
 
       <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-6 space-y-4">
         <h3 className="text-base font-semibold text-slate-900">
-          02. Implemented SDK v1.0.1 Modules
+          02. Implemented SDK v1.0.2 Modules
         </h3>
         <div className="divide-y divide-slate-200 text-xs">
           <div className="py-2.5 flex justify-between gap-4">

@@ -33,7 +33,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Central coordinator around MeshNet CoreEngine SDK v1.0.1.
+ * Central coordinator around MeshNet CoreEngine SDK v1.0.2.
  * Handles lifecycle, MeshNet.Options, Messaging, Photos, Groups, Alerts,
  * Push-to-Talk Voice, Lost Phone Finder, Mini-Apps/OTA, and Diagnostics.
  */

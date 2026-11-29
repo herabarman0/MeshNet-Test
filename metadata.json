@@ -1,6 +1,6 @@
 {
   "name": "MeshNet Android Studio & Mesh Simulator",
-  "description": "Complete Java Android project (com.herabarman.meshnet) powered by meshnet-coreengine-android:1.0.1 with an interactive offline mesh network simulator and ZIP exporter.",
+  "description": "Complete Java Android project (com.herabarman.meshnet) powered by meshnet-coreengine-android:1.0.2 with an interactive offline mesh network simulator and ZIP exporter.",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }

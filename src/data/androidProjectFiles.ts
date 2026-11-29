@@ -62,7 +62,7 @@ export async function downloadAndroidProjectZip(): Promise<void> {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'MeshNet-Android-v1.0.1.zip';
+  a.download = 'MeshNet-Android-v1.0.2.zip';
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

@@ -456,7 +456,7 @@ Options: dtn=${options.dtn}, adaptive=${options.adaptive}, bulk=${options.bulk},
             <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500 font-mono">
               <span>com.herabarman.meshnet</span>
               <span aria-hidden="true">·</span>
-              <span>meshnet-coreengine-android:1.0.1</span>
+              <span>meshnet-coreengine-android:1.0.2</span>
               <span aria-hidden="true">·</span>
               <span>Java 17</span>
               <span aria-hidden="true">·</span>

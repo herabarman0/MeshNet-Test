@@ -1,6 +1,6 @@
 # MeshNet Android App (`com.herabarman.meshnet`)
 
-Offline-first encrypted mesh networking app for Android written in Java using **MeshNet CoreEngine SDK v1.0.1** (`com.herabarman.meshnet:meshnet-coreengine-android:1.0.1`).
+Offline-first encrypted mesh networking app for Android written in Java using **MeshNet CoreEngine SDK v1.0.2** (`com.herabarman.meshnet:meshnet-coreengine-android:1.0.2`).
 
 ## Included Capabilities
 - **Offline Mesh & Multi-Hop**: Bluetooth LE, Wi-Fi Direct, and Nearby discovery without internet.
@@ -21,5 +21,5 @@ Offline-first encrypted mesh networking app for Android written in Java using **
    ```
 3. For GitHub Actions CI builds (`.github/workflows/android.yml`), add a repository secret named `GH_PACKAGES_TOKEN` (if `meshnet-lite` is in another private repository) or grant package read access to `GITHUB_TOKEN`.
 4. Ensure JDK 17 is configured under *Settings > Build, Execution, Deployment > Build Tools > Gradle*.
-5. Sync Gradle (`implementation "com.herabarman.meshnet:meshnet-coreengine-android:1.0.1"`).
+5. Sync Gradle (`implementation "com.herabarman.meshnet:meshnet-coreengine-android:1.0.2"`).
 6. Run on two or more physical Android devices (API 26+) to test live Bluetooth/Wi-Fi mesh messaging.
