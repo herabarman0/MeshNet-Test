@@ -42,7 +42,7 @@ export const BuildGuidePanel: React.FC = () => {
           </li>
           <li>
             <span className="font-semibold text-slate-900">GitHub Actions দিয়ে অটোমেটিক APK বিল্ড:</span>{' '}
-            প্রজেক্টটিতে <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">.github/workflows/build-android.yml</code> যুক্ত করা আছে। রিপোজিটরি Secrets-এ <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">GH_PACKAGES_TOKEN</code> যোগ করে GitHub-এ push করলেই JDK 17 ও Gradle 8.7 দিয়ে স্বয়ংক্রিয়ভাবে <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">app-debug.apk</code> এবং <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">app-release-unsigned.apk</code> তৈরি হয়ে Actions Artifacts-এ পাওয়া যাবে।
+            প্রজেক্টটিতে <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">.github/workflows/android.yml</code> ম্যাট্রিক্স ওয়ার্কফ্লো যুক্ত করা আছে। রিপোজিটরি Secrets-এ <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">GH_PACKAGES_TOKEN</code> যোগ করে (বা একই রিপোতে <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">GITHUB_TOKEN</code> দিয়ে) GitHub-এ push করলেই JDK 17 ও Gradle 8.7 দিয়ে স্বয়ংক্রিয়ভাবে <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">app-debug.apk</code> এবং <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">app-release-unsigned.apk</code> তৈরি হয়ে Actions Artifacts-এ পাওয়া যাবে।
           </li>
         </ol>
       </div>

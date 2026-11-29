@@ -19,7 +19,7 @@ Offline-first encrypted mesh networking app for Android written in Java using **
    ```properties
    gprToken=YOUR_GITHUB_PAT
    ```
-3. For GitHub Actions CI builds, add a repository secret named `GH_PACKAGES_TOKEN` (if `meshnet-lite` is in another repository) or rely on `GITHUB_TOKEN` in the same repo.
+3. For GitHub Actions CI builds (`.github/workflows/android.yml`), add a repository secret named `GH_PACKAGES_TOKEN` (if `meshnet-lite` is in another private repository) or grant package read access to `GITHUB_TOKEN`.
 4. Ensure JDK 17 is configured under *Settings > Build, Execution, Deployment > Build Tools > Gradle*.
 5. Sync Gradle (`implementation "com.herabarman.meshnet:meshnet-coreengine-android:1.0.1"`).
 6. Run on two or more physical Android devices (API 26+) to test live Bluetooth/Wi-Fi mesh messaging.
