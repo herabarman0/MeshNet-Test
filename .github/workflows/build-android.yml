@@ -29,10 +29,14 @@ jobs:
 
       - name: Build Debug APK
         working-directory: android-app
+        env:
+          GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
         run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Build Release APK (Unsigned)
         working-directory: android-app
+        env:
+          GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
         run: gradle assembleRelease --no-daemon --stacktrace
 
       - name: Upload Debug APK Artifact

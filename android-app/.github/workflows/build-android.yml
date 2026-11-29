@@ -28,9 +28,13 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build Debug APK
+        env:
+          GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
         run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Build Release APK (Unsigned)
+        env:
+          GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
         run: gradle assembleRelease --no-daemon --stacktrace
 
       - name: Upload Debug APK Artifact

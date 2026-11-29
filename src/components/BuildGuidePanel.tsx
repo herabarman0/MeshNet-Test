@@ -24,12 +24,17 @@ export const BuildGuidePanel: React.FC = () => {
             File → Open থেকে <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">MeshNet-Android</code> ফোল্ডারটি সিলেক্ট করুন।
           </li>
           <li>
-            <span className="font-semibold text-slate-900">Gradle SDK যাচাই করুন:</span>{' '}
-            <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">app/build.gradle</code> ফাইলে{' '}
+            <span className="font-semibold text-slate-900">Gradle SDK ও GitHub Packages কনফিগারেশন:</span>{' '}
+            <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">settings.gradle</code> ফাইলে{' '}
+            <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">https://maven.pkg.github.com/herabarman0/meshnet-lite</code>{' '}
+            এবং <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">app/build.gradle</code> ফাইলে{' '}
             <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">
               implementation &quot;com.herabarman.meshnet:meshnet-coreengine-android:1.0.1&quot;
             </code>{' '}
-            যুক্ত করা আছে। আপনার প্রজেক্টের প্যাকেজ <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">com.herabarman.meshnet</code>।
+            যুক্ত করা আছে। লোকাল বিল্ডের জন্য আপনার কম্পিউটারের{' '}
+            <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">~/.gradle/gradle.properties</code> ফাইলে{' '}
+            <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">gprToken=YOUR_GITHUB_TOKEN</code>{' '}
+            এক লাইনে যোগ করুন।
           </li>
           <li>
             <span className="font-semibold text-slate-900">অফলাইন পরীক্ষা:</span>{' '}
@@ -37,7 +42,7 @@ export const BuildGuidePanel: React.FC = () => {
           </li>
           <li>
             <span className="font-semibold text-slate-900">GitHub Actions দিয়ে অটোমেটিক APK বিল্ড:</span>{' '}
-            প্রজেক্টটিতে <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">.github/workflows/build-android.yml</code> যুক্ত করা আছে। GitHub-এ push করলেই JDK 17 ও Gradle 8.7 দিয়ে স্বয়ংক্রিয়ভাবে <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">app-debug.apk</code> এবং <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">app-release-unsigned.apk</code> তৈরি হয়ে Actions Artifacts-এ ডাউনলোডের জন্য পাওয়া যাবে।
+            প্রজেক্টটিতে <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">.github/workflows/build-android.yml</code> যুক্ত করা আছে। রিপোজিটরি Secrets-এ <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">GH_PACKAGES_TOKEN</code> যোগ করে GitHub-এ push করলেই JDK 17 ও Gradle 8.7 দিয়ে স্বয়ংক্রিয়ভাবে <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">app-debug.apk</code> এবং <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">app-release-unsigned.apk</code> তৈরি হয়ে Actions Artifacts-এ পাওয়া যাবে।
           </li>
         </ol>
       </div>
