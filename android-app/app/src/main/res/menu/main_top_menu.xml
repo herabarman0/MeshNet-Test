@@ -7,6 +7,11 @@
         android:title="@string/title_start_offline_chat"
         app:showAsAction="always" />
     <item
+        android:id="@+id/action_lock_app"
+        android:icon="@android:drawable/ic_lock_lock"
+        android:title="@string/action_lock_app"
+        app:showAsAction="ifRoom" />
+    <item
         android:id="@+id/action_settings"
         android:icon="@android:drawable/ic_menu_preferences"
         android:title="SDK Options"

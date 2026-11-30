@@ -99,7 +99,7 @@ opt.miniApps = ${options.miniApps};
 opt.signedMiniApps = ${options.signedMiniApps};
 opt.direct = ${options.direct};
 
-// UI Theme Preference ("deep_green" or "deep_blue")
+// UI Theme Preference ("teal" or "deep_blue")
 configStore.setUiTheme("${options.uiTheme}");
 
 MeshNet mesh = MeshNet.start(this, me, listener, null, null, opt);`;
@@ -141,20 +141,20 @@ MeshNet mesh = MeshNet.start(this, me, listener, null, null, opt);`;
               UI Theme Option (চোখের আরামদায়ক কালার থিম)
             </div>
             <div className="text-xs text-slate-500 mt-0.5">
-              Choose between Deep Green (#14532D) or soothing low-glare Deep Blue (#1E3A5F) across Android &amp; Studio.
+              Choose between Original Teal (#0F766E) or soothing low-glare Deep Blue (#1E3A5F) across Android &amp; Studio.
             </div>
           </div>
           <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
             <button
               type="button"
-              onClick={() => onChange({ ...options, uiTheme: 'deep_green' })}
+              onClick={() => onChange({ ...options, uiTheme: 'teal' })}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                options.uiTheme === 'deep_green'
-                  ? 'bg-[#14532D] text-white'
+                options.uiTheme === 'teal'
+                  ? 'bg-[#0F766E] text-white'
                   : 'text-slate-700 hover:text-slate-900'
               }`}
             >
-              Deep Green
+              Original Teal
             </button>
             <button
               type="button"
@@ -186,7 +186,7 @@ MeshNet mesh = MeshNet.start(this, me, listener, null, null, opt);`;
                 checked={checked}
                 onChange={(e) => onChange({ ...options, [item.key]: e.target.checked })}
                 className={`w-4 h-4 shrink-0 ${
-                  options.uiTheme === 'deep_blue' ? 'accent-[#1E3A5F]' : 'accent-[#14532D]'
+                  options.uiTheme === 'deep_blue' ? 'accent-[#1E3A5F]' : 'accent-[#0F766E]'
                 }`}
               />
             </label>

@@ -52,7 +52,7 @@
         android:theme="@style/Theme.MeshNet">
 
         <activity
-            android:name=".ui.MainActivity"
+            android:name=".ui.AuthGateActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -60,6 +60,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".ui.ChatActivity"

@@ -17,7 +17,7 @@ export const BuildGuidePanel: React.FC = () => {
         <ol className="space-y-4 text-sm text-slate-700 list-decimal list-inside">
           <li>
             <span className="font-semibold text-slate-900">ZIP ডাউনলোড ও আনজিপ করুন:</span>{' '}
-            উপরে ডানদিকের <span className="font-medium text-[#14532D]">Download Project ZIP</span> বাটনে ক্লিক করে <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">MeshNet-Android-v1.0.2.zip</code> নামিয়ে আনজিপ করুন।
+            উপরে ডানদিকের <span className="font-medium text-[#0F766E]">Download Project ZIP</span> বাটনে ক্লিক করে <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">MeshNet-Android-v1.0.2.zip</code> নামিয়ে আনজিপ করুন।
           </li>
           <li>
             <span className="font-semibold text-slate-900">Android Studio-তে ওপেন করুন:</span>{' '}
@@ -29,7 +29,7 @@ export const BuildGuidePanel: React.FC = () => {
           </li>
           <li>
             <span className="font-semibold text-slate-900">অফলাইন পরীক্ষা:</span>{' '}
-            দুইটি বা তার বেশি Android ফোনে (API 26+) অ্যাপটি ইনস্টল করে Wi-Fi ও মোবাইল ডেটা বন্ধ রেখে Bluetooth, Location এবং Nearby Devices অনুমতি দিন—স্বয়ংক্রিয়ভাবে কাছের ফোন যুক্ত হয়ে E2E এনক্রিপ্টেড মেসেজ আদান-প্রদান শুরু হবে।
+            দুইটি বা তার বেশি Android ফোনে (API 24+) অ্যাপটি ইনস্টল করে Wi-Fi ও মোবাইল ডেটা বন্ধ রেখে Bluetooth, Location এবং Nearby Devices অনুমতি দিন—স্বয়ংক্রিয়ভাবে কাছের ফোন যুক্ত হয়ে E2E এনক্রিপ্টেড মেসেজ আদান-প্রদান শুরু হবে।
           </li>
           <li>
             <span className="font-semibold text-slate-900">GitHub Actions দিয়ে অটোমেটিক APK বিল্ড:</span>{' '}
@@ -44,7 +44,11 @@ export const BuildGuidePanel: React.FC = () => {
         </h3>
         <div className="divide-y divide-slate-200 text-xs">
           <div className="py-2.5 flex justify-between gap-4">
-            <span className="font-medium text-slate-900">Core Engine &amp; Service</span>
+            <span className="font-medium text-slate-900">Onboarding &amp; App Password Lock</span>
+            <span className="font-mono text-slate-600">AuthGateActivity.java</span>
+          </div>
+          <div className="py-2.5 flex justify-between gap-4">
+            <span className="font-medium text-slate-900">Auto-Connect &amp; @username Engine</span>
             <span className="font-mono text-slate-600">MeshEngineManager.java</span>
           </div>
           <div className="py-2.5 flex justify-between gap-4">

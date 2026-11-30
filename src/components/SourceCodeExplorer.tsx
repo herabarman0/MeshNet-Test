@@ -43,7 +43,7 @@ export const SourceCodeExplorer: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search Java, XML, Gradle files..."
-              className="w-full pl-9 pr-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#14532D]"
+              className="w-full pl-9 pr-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#0F766E]"
             />
           </div>
           <div className="mt-2 text-[11px] text-slate-500 tabular-nums">
@@ -61,7 +61,7 @@ export const SourceCodeExplorer: React.FC = () => {
                 onClick={() => setSelectedPath(file.path)}
                 className={`w-full text-left px-2.5 py-2 rounded-lg text-xs flex items-start gap-2 transition-colors ${
                   isSelected
-                    ? 'bg-[#14532D] text-white'
+                    ? 'bg-[#0F766E] text-white'
                     : 'text-slate-700 hover:bg-slate-200/60'
                 }`}
               >
@@ -70,7 +70,7 @@ export const SourceCodeExplorer: React.FC = () => {
                   <div className="font-medium truncate">{file.name}</div>
                   <div
                     className={`text-[10px] truncate flex items-center gap-1 ${
-                      isSelected ? 'text-green-100' : 'text-slate-400'
+                      isSelected ? 'text-teal-100' : 'text-slate-400'
                     }`}
                   >
                     <Folder className="w-2.5 h-2.5 shrink-0" />

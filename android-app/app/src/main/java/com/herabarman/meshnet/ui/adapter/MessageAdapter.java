@@ -85,7 +85,7 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
                 bubble.setBackgroundResource(msg.getType() == ChatMessage.Type.SOS
                         ? R.drawable.bg_sos_card : outBg);
                 tvText.setTextColor(Color.WHITE);
-                tvMeta.setTextColor(Color.parseColor(deepBlue ? "#CBD5E1" : "#DCFCE7"));
+                tvMeta.setTextColor(Color.parseColor(deepBlue ? "#CBD5E1" : "#CCFBF1"));
                 lp.setMarginStart(64);
                 lp.setMarginEnd(0);
             } else {

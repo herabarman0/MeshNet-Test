@@ -28,14 +28,31 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="নিজের ইউজার আইডি (me)"
+                android:text="স্থায়ী ইউজারনেম ও পিয়ার টোকেন (সেট করা আছে)"
                 android:textStyle="bold" />
 
             <EditText
                 android:id="@+id/et_user_id"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="alice" />
+                android:enabled="false"
+                android:focusable="false"
+                android:fontFamily="monospace"
+                android:hint="@rahim" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/sw_pass_lock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="অ্যাপ খোলার সময় পাসওয়ার্ড লক চালু রাখুন" />
+
+            <EditText
+                android:id="@+id/et_new_password"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="নতুন পাসওয়ার্ড (বদলাতে চাইলে, কমপক্ষে ৪ অক্ষর)"
+                android:inputType="textPassword"
+                android:singleLine="true" />
 
             <com.google.android.material.switchmaterial.SwitchMaterial
                 android:id="@+id/sw_deep_blue_theme"

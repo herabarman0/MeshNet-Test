@@ -70,7 +70,7 @@ public class PeerAdapter extends RecyclerView.Adapter<PeerAdapter.PeerVH> {
                     ? "?"
                     : peer.getDisplayName().substring(0, 1).toUpperCase();
             tvAvatar.setText(initial);
-            tvName.setText(peer.getDisplayName() + " (" + peer.getId() + ")");
+            tvName.setText(peer.getDisplayName() + " · " + peer.getPeerToken());
 
             if (peer.isKeyRevoked()) {
                 tvSubtitle.setText(R.string.label_key_revoked);
@@ -81,8 +81,9 @@ public class PeerAdapter extends RecyclerView.Adapter<PeerAdapter.PeerVH> {
             }
 
             if (peer.isOnlineNearby()) {
-                tvStatus.setText("Mesh · " + peer.getLinkQualityPercent() + "%");
-                tvStatus.setTextColor(0xFF14532D);
+                String label = peer.isAutoDiscovered() ? "Auto · " : "Mesh · ";
+                tvStatus.setText(label + peer.getLinkQualityPercent() + "%");
+                tvStatus.setTextColor(0xFF0F766E);
             } else {
                 tvStatus.setText("DTN Relay");
                 tvStatus.setTextColor(0xFF64748B);

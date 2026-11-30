@@ -46,6 +46,13 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         engine = MeshEngineManager.getInstance();
         engine.init(this);
+        if (!engine.getConfig().isOnboarded()
+                || (engine.getConfig().isPasswordLockEnabled() && !engine.isSessionUnlocked())) {
+            super.onCreate(savedInstanceState);
+            startActivity(new Intent(this, AuthGateActivity.class));
+            finish();
+            return;
+        }
         appliedDeepBlue = engine.getConfig().isDeepBlueTheme();
         if (appliedDeepBlue) {
             setTheme(R.style.Theme_MeshNet_DeepBlue);
@@ -104,7 +111,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void observeEngineState() {
         engine.getEngineRunningLive().observe(this, running -> {
-            String user = engine.getConfig().getUserId();
+            String user = engine.getConfig().getPeerToken();
             toolbar.setSubtitle(Boolean.TRUE.equals(running)
                     ? getString(R.string.subtitle_mesh_active, user)
                     : getString(R.string.subtitle_mesh_stopped));
@@ -186,6 +193,11 @@ public class MainActivity extends AppCompatActivity {
         if (id == R.id.action_new_chat) {
             showNewPeerDialog();
             return true;
+        } else if (id == R.id.action_lock_app) {
+            engine.lockSession();
+            startActivity(new Intent(this, AuthGateActivity.class));
+            finish();
+            return true;
         } else if (id == R.id.action_settings) {
             startActivity(new Intent(this, SettingsActivity.class));
             return true;
@@ -207,7 +219,9 @@ public class MainActivity extends AppCompatActivity {
                 .setTitle(R.string.title_start_offline_chat)
                 .setView(layout)
                 .setPositiveButton(R.string.action_open_chat, (dialog, which) -> {
-                    String peerId = etPeerId.getText().toString().trim();
+                    String peerId = com.herabarman.meshnet.core.MeshConfigStore.normalizeUsername(
+                            etPeerId.getText().toString()
+                    );
                     if (!peerId.isEmpty()) {
                         engine.knowUser(peerId);
                         Intent intent = new Intent(this, ChatActivity.class);

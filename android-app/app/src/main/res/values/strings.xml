@@ -63,5 +63,12 @@
     <string name="title_lost_command_received">হারানো ফোন নির্দেশ</string>
     <string name="title_anti_stalking_warning">অ্যান্টি-স্টকিং সতর্কতা</string>
     <string name="default_sos_text">জরুরি সাহায্য প্রয়োজন!</string>
-    <string name="empty_chats_hint">কাছের ফোন স্বয়ংক্রিয়ভাবে খুঁজছে...\nউপরে + চেপে সরাসরি ইউজার আইডি যোগ করুন।</string>
+    <string name="empty_chats_hint">কাছের ফোনে MeshNet চালু থাকলে অটোমেটিক কানেক্ট হয়ে এখানে ইউজারনেম দেখাবে...\nঅথবা উপরে + চেপে @username লিখে সরাসরি খুঁজুন।</string>
+
+    <string name="label_my_peer_token">আমার পিয়ার টোকেন: %1$s</string>
+    <string name="toast_peer_token_copied">পিয়ার টোকেন কপি হয়েছে</string>
+    <string name="action_copy_token">টোকেন কপি</string>
+    <string name="action_lock_app">অ্যাপ লক</string>
+    <string name="hint_search_username">@username দিয়ে খুঁজুন...</string>
+    <string name="label_auto_connect_active">অটো-কানেক্ট সক্রিয় · আপনার টোকেন: %1$s</string>
 </resources>

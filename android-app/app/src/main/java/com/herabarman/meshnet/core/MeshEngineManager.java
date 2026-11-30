@@ -43,10 +43,14 @@ import java.util.concurrent.Executors;
 
 /**
  * Central coordinator around local MeshNet CoreEngine SDK (:core + :kit + :android-kit).
- * Handles lifecycle, MeshNet.Options, Messaging, Photos, Groups, Alerts,
- * Push-to-Talk Voice, Lost Phone Finder, LocalOnlyHotspot, Engine Lab, and Diagnostics.
+ * Handles onboarding session lock, automatic mesh peer discovery with username-based tokens,
+ * MeshNet.Options, Messaging, Photos, Groups, Alerts, Push-to-Talk Voice, Lost Phone Finder,
+ * LocalOnlyHotspot, Engine Lab, and Diagnostics.
  */
 public class MeshEngineManager {
+
+    private static final int BCAST_PRESENCE = 0x15;
+    private static final long PRESENCE_REFRESH_MS = 15_000L;
 
     private static final MeshEngineManager INSTANCE = new MeshEngineManager();
 
@@ -60,6 +64,7 @@ public class MeshEngineManager {
     private PushToTalk pushToTalk;
     private HotspotHelper hotspotHelper;
     private boolean running = false;
+    private volatile boolean sessionUnlocked = false;
 
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final ExecutorService bgExecutor = Executors.newSingleThreadExecutor();
@@ -84,6 +89,15 @@ public class MeshEngineManager {
     private final MutableLiveData<String> zoneLive = new MutableLiveData<>("--");
     private final MutableLiveData<String> hotspotStatusLive = new MutableLiveData<>("হটস্পট বন্ধ");
 
+    private final Runnable presenceTick = new Runnable() {
+        @Override
+        public void run() {
+            if (!running) return;
+            broadcastPresence();
+            mainHandler.postDelayed(this, PRESENCE_REFRESH_MS);
+        }
+    };
+
     private MeshEngineManager() {}
 
     public synchronized void init(Context context) {
@@ -97,8 +111,24 @@ public class MeshEngineManager {
         return configStore;
     }
 
+    public boolean isSessionUnlocked() {
+        return sessionUnlocked;
+    }
+
+    public void markSessionUnlocked() {
+        sessionUnlocked = true;
+    }
+
+    public void lockSession() {
+        sessionUnlocked = false;
+    }
+
+    public String getMyPeerToken() {
+        return configStore != null ? configStore.getPeerToken() : "";
+    }
+
     public synchronized void startMesh() {
-        if (running) return;
+        if (running || configStore == null || !configStore.isOnboarded()) return;
         final MeshNet.Options opt = buildOptionsFromPrefs();
         final String userId = configStore.getUserId();
         final String serverUrl = configStore.getServerUrl();
@@ -125,6 +155,8 @@ public class MeshEngineManager {
 
         running = true;
         engineRunningLive.postValue(true);
+        mainHandler.removeCallbacks(presenceTick);
+        mainHandler.postDelayed(presenceTick, 2000L);
     }
 
     public synchronized void restartMesh() {
@@ -133,6 +165,7 @@ public class MeshEngineManager {
     }
 
     public synchronized void stopMesh() {
+        mainHandler.removeCallbacks(presenceTick);
         if (hotspotHelper != null && hotspotHelper.isActive()) {
             hotspotHelper.stop();
             hotspotStatusLive.postValue("হটস্পট বন্ধ");
@@ -149,7 +182,7 @@ public class MeshEngineManager {
             } catch (Exception ignored) {}
             mesh = null;
         }
-        if (configStore.isBackgroundServiceEnabled()) {
+        if (configStore != null && configStore.isBackgroundServiceEnabled()) {
             appContext.stopService(new Intent(appContext, MeshService.class));
         }
         running = false;
@@ -246,18 +279,119 @@ public class MeshEngineManager {
     private void configurePostStartFeatures() {
         if (mesh == null) return;
         try {
-            if (mesh.lostPhone() != null && mesh.client() != null) {
-                mesh.client().post(() -> {
-                    if (mesh != null && mesh.lostPhone() != null) {
-                        mesh.lostPhone().setAntiStalkingListener((peerId, distinctSlotsHeard, firstSeenMs) ->
-                                mainHandler.post(() -> antiStalkingAlertLive.setValue(
-                                        "Tracker peer #" + peerId + " heard across " + distinctSlotsHeard + " slots"
-                                ))
-                        );
+            final MeshClient client = mesh.client();
+            if (client != null) {
+                // Automatic username-based peer token discovery & handshake over mesh links
+                client.registerBroadcast(BCAST_PRESENCE, (fromNode, data) ->
+                        handlePresenceBroadcast(fromNode, data));
+
+                client.addNeighborObserver((node, up) -> {
+                    if (up) {
+                        sendPresenceToNode(node);
+                    } else {
+                        mainHandler.post(() -> markNeighborOffline(node));
                     }
                 });
+
+                for (int existingNeighbor : client.neighbors()) {
+                    sendPresenceToNode(existingNeighbor);
+                }
+
+                if (mesh.lostPhone() != null) {
+                    client.post(() -> {
+                        if (mesh != null && mesh.lostPhone() != null) {
+                            mesh.lostPhone().setAntiStalkingListener((peerId, distinctSlotsHeard, firstSeenMs) ->
+                                    mainHandler.post(() -> antiStalkingAlertLive.setValue(
+                                            "Tracker peer #" + peerId + " heard across " + distinctSlotsHeard + " slots"
+                                    ))
+                            );
+                        }
+                    });
+                }
             }
         } catch (Exception ignored) {}
+    }
+
+    private byte[] buildPresencePayload() {
+        String username = configStore.getUserId();
+        String card = "";
+        try {
+            if (mesh != null && mesh.client() != null) {
+                card = mesh.client().myContactCard();
+            }
+        } catch (Exception ignored) {}
+        String text = username + "\n" + card;
+        return text.getBytes(StandardCharsets.UTF_8);
+    }
+
+    private void sendPresenceToNode(final int node) {
+        if (mesh == null || mesh.client() == null) return;
+        bgExecutor.execute(() -> {
+            try {
+                if (mesh != null && mesh.client() != null) {
+                    mesh.client().sendToNeighbor(node, BCAST_PRESENCE, buildPresencePayload());
+                }
+            } catch (Exception ignored) {}
+        });
+    }
+
+    private void broadcastPresence() {
+        if (mesh == null || mesh.client() == null) return;
+        bgExecutor.execute(() -> {
+            try {
+                if (mesh != null && mesh.client() != null && mesh.client().peerCount() > 0) {
+                    mesh.client().broadcast(BCAST_PRESENCE, buildPresencePayload());
+                }
+            } catch (Exception ignored) {}
+        });
+    }
+
+    private void handlePresenceBroadcast(final int fromNode, final byte[] data) {
+        if (data == null || data.length == 0) return;
+        String raw = new String(data, StandardCharsets.UTF_8).trim();
+        String[] lines = raw.split("\\R", 2);
+        final String peerUsername = MeshConfigStore.normalizeUsername(lines[0]);
+        if (peerUsername.isEmpty() || peerUsername.equals(configStore.getUserId())) return;
+
+        if (mesh != null) {
+            try {
+                mesh.knowUser(peerUsername);
+            } catch (Exception ignored) {}
+        }
+
+        if (lines.length > 1) {
+            final String card = lines[1].trim();
+            if (card.startsWith("mesh1:")) {
+                bgExecutor.execute(() -> {
+                    try {
+                        addContactCard(card);
+                    } catch (Exception ignored) {}
+                });
+            }
+        }
+
+        mainHandler.post(() -> {
+            PeerNode node = ensurePeer(peerUsername);
+            node.setNodeId(fromNode);
+            node.setAutoDiscovered(true);
+            node.setOnlineNearby(true);
+            node.setLinkQualityPercent(Math.max(node.getLinkQualityPercent(), computeAverageLinkQuality()));
+            node.setLastSeenTimestamp(System.currentTimeMillis());
+            peersLive.setValue(new ArrayList<>(peerMap.values()));
+        });
+    }
+
+    private void markNeighborOffline(int node) {
+        boolean changed = false;
+        for (PeerNode p : peerMap.values()) {
+            if (p.getNodeId() == node) {
+                p.setOnlineNearby(false);
+                changed = true;
+            }
+        }
+        if (changed) {
+            peersLive.setValue(new ArrayList<>(peerMap.values()));
+        }
     }
 
     private MeshClient.Listener createCoreListener() {
@@ -346,11 +480,18 @@ public class MeshEngineManager {
             public void onPeers(int count) {
                 peerCountLive.setValue(count);
                 int avgQuality = computeAverageLinkQuality();
+                java.util.Set<Integer> liveNeighbors = (mesh != null && mesh.client() != null)
+                        ? mesh.client().neighbors()
+                        : java.util.Collections.emptySet();
                 for (PeerNode node : peerMap.values()) {
-                    node.setOnlineNearby(count > 0);
-                    node.setLinkQualityPercent(avgQuality);
+                    boolean isOnline = count > 0 && (node.getNodeId() == 0 || liveNeighbors.contains(node.getNodeId()));
+                    node.setOnlineNearby(isOnline);
+                    node.setLinkQualityPercent(isOnline ? avgQuality : 0);
                 }
                 peersLive.setValue(new ArrayList<>(peerMap.values()));
+                if (count > 0) {
+                    broadcastPresence();
+                }
             }
         };
     }
@@ -367,10 +508,12 @@ public class MeshEngineManager {
     }
 
     private PeerNode ensurePeer(String peerId) {
-        PeerNode existing = peerMap.get(peerId);
+        String cleanId = MeshConfigStore.normalizeUsername(peerId);
+        if (cleanId.isEmpty()) cleanId = peerId;
+        PeerNode existing = peerMap.get(cleanId);
         if (existing == null) {
-            existing = new PeerNode(peerId, peerId);
-            peerMap.put(peerId, existing);
+            existing = new PeerNode(cleanId, cleanId);
+            peerMap.put(cleanId, existing);
         }
         return existing;
     }
@@ -390,8 +533,8 @@ public class MeshEngineManager {
         peer.setLastSeenTimestamp(ts);
 
         String idStr = String.valueOf(localId);
-        ChatMessage msg = new ChatMessage(idStr, from, false, type, text, payload, ts, sos, ChatMessage.Status.SENT);
-        List<ChatMessage> list = chatHistory.computeIfAbsent(from, k -> new ArrayList<>());
+        ChatMessage msg = new ChatMessage(idStr, peer.getId(), false, type, text, payload, ts, sos, ChatMessage.Status.SENT);
+        List<ChatMessage> list = chatHistory.computeIfAbsent(peer.getId(), k -> new ArrayList<>());
         list.add(msg);
         messagesByLocalId.put(localId, msg);
 
@@ -427,28 +570,28 @@ public class MeshEngineManager {
 
     public void sendText(String peerId, String text, boolean highPriority) {
         if (mesh == null) return;
-        ensurePeer(peerId);
+        PeerNode p = ensurePeer(peerId);
         long localId = highPriority
-                ? mesh.sendText(peerId, text, MeshClient.PRIORITY_HIGH)
-                : mesh.sendText(peerId, text);
-        recordOutgoing(peerId, localId, ChatMessage.Type.TEXT, text, null, highPriority);
+                ? mesh.sendText(p.getId(), text, MeshClient.PRIORITY_HIGH)
+                : mesh.sendText(p.getId(), text);
+        recordOutgoing(p.getId(), localId, ChatMessage.Type.TEXT, text, null, highPriority);
     }
 
     public void sendSos(String peerId, String text) {
         if (mesh == null) return;
-        ensurePeer(peerId);
-        long localId = mesh.sendSos(peerId, text);
-        recordOutgoing(peerId, localId, ChatMessage.Type.SOS, text, null, true);
+        PeerNode p = ensurePeer(peerId);
+        long localId = mesh.sendSos(p.getId(), text);
+        recordOutgoing(p.getId(), localId, ChatMessage.Type.SOS, text, null, true);
     }
 
     public void sendPhoto(final String peerId, final byte[] rawBytes) {
         if (mesh == null) return;
-        ensurePeer(peerId);
+        final PeerNode p = ensurePeer(peerId);
         final long tempId = -System.currentTimeMillis();
-        final ChatMessage pending = recordOutgoing(peerId, tempId, ChatMessage.Type.PHOTO,
+        final ChatMessage pending = recordOutgoing(p.getId(), tempId, ChatMessage.Type.PHOTO,
                 appContext.getString(R.string.label_photo_sending), rawBytes, false);
 
-        mesh.sendPhoto(peerId, rawBytes, ImageShrinker.Config.ultraCompactVisuallyLossless(), new PhotoSender.Callback() {
+        mesh.sendPhoto(p.getId(), rawBytes, ImageShrinker.Config.ultraCompactVisuallyLossless(), new PhotoSender.Callback() {
             @Override
             public void onQueued(long blobId, ImageShrinker.Result result) {
                 mainHandler.post(() -> {
@@ -471,14 +614,14 @@ public class MeshEngineManager {
 
     public void sendBlobOrLarge(String peerId, byte[] bytes, boolean useLargeReliable) {
         if (mesh == null) return;
-        ensurePeer(peerId);
+        PeerNode p = ensurePeer(peerId);
         if (useLargeReliable) {
-            long id = mesh.sendLarge(peerId, bytes);
-            recordOutgoing(peerId, id, ChatMessage.Type.LARGE_FILE,
+            long id = mesh.sendLarge(p.getId(), bytes);
+            recordOutgoing(p.getId(), id, ChatMessage.Type.LARGE_FILE,
                     appContext.getString(R.string.label_large_sending, bytes.length / 1024), bytes, false);
         } else {
-            long id = mesh.sendBlob(peerId, bytes);
-            recordOutgoing(peerId, id, ChatMessage.Type.BLOB,
+            long id = mesh.sendBlob(p.getId(), bytes);
+            recordOutgoing(p.getId(), id, ChatMessage.Type.BLOB,
                     appContext.getString(R.string.label_blob_sending, bytes.length / 1024), bytes, false);
         }
     }
@@ -489,7 +632,8 @@ public class MeshEngineManager {
 
     public void sendBytes(String peerId, String utf8Data) {
         if (mesh == null) return;
-        mesh.sendBytes(peerId, utf8Data.getBytes(StandardCharsets.UTF_8));
+        PeerNode p = ensurePeer(peerId);
+        mesh.sendBytes(p.getId(), utf8Data.getBytes(StandardCharsets.UTF_8));
     }
 
     public void markChatSeen(String peerId) {
@@ -513,9 +657,9 @@ public class MeshEngineManager {
     }
 
     public void knowUser(String peerId) {
-        ensurePeer(peerId);
+        PeerNode p = ensurePeer(peerId);
         if (mesh != null) {
-            mesh.knowUser(peerId);
+            mesh.knowUser(p.getId());
         }
         peersLive.setValue(new ArrayList<>(peerMap.values()));
     }
@@ -534,7 +678,7 @@ public class MeshEngineManager {
 
         ChatMessage msg = new ChatMessage(
                 String.valueOf(localId),
-                peerId,
+                peer.getId(),
                 true,
                 type,
                 text,
@@ -543,7 +687,7 @@ public class MeshEngineManager {
                 priority,
                 ChatMessage.Status.PENDING
         );
-        List<ChatMessage> list = chatHistory.computeIfAbsent(peerId, k -> new ArrayList<>());
+        List<ChatMessage> list = chatHistory.computeIfAbsent(peer.getId(), k -> new ArrayList<>());
         list.add(msg);
         messagesByLocalId.put(localId, msg);
 
@@ -777,7 +921,8 @@ public class MeshEngineManager {
             return "Mesh engine is stopped.";
         }
         MeshClient c = mesh.client();
-        return "Peers: " + c.peerCount()
+        return "My Peer Token: " + getMyPeerToken()
+                + "\nPeers: " + c.peerCount()
                 + " | Neighbors: " + c.neighbors()
                 + "\nSent: " + c.sentCount()
                 + " | Received: " + c.receivedCount()

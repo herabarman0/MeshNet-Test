@@ -9,7 +9,7 @@ export interface AndroidFileEntry {
 }
 
 const rawModules = import.meta.glob(
-  ['/android-app/**/*', '!/android-app/**/*.jar', '!/android-app/**/build/**'],
+  ['/android-app/**/*', '!/android-app/**/*.jar', '!/android-app/**/*.png', '!/android-app/**/build/**'],
   {
     query: '?raw',
     import: 'default',
@@ -23,11 +23,14 @@ const rawWorkflowModules = import.meta.glob('/android-app/.github/**/*', {
   eager: true,
 }) as Record<string, string>;
 
-const binaryJarModules = import.meta.glob('/android-app/**/*.jar', {
-  query: '?url',
-  import: 'default',
-  eager: true,
-}) as Record<string, string>;
+const binaryAssetModules = import.meta.glob(
+  ['/android-app/**/*.jar', '/android-app/**/*.png'],
+  {
+    query: '?url',
+    import: 'default',
+    eager: true,
+  }
+) as Record<string, string>;
 
 function detectLanguage(path: string): AndroidFileEntry['language'] {
   if (path.endsWith('.java')) return 'java';
@@ -68,7 +71,7 @@ export async function downloadAndroidProjectZip(): Promise<void> {
     root.file(file.path, file.content, isExecutable ? { unixPermissions: '755' } : undefined);
   }
 
-  for (const [fullPath, assetUrl] of Object.entries(binaryJarModules)) {
+  for (const [fullPath, assetUrl] of Object.entries(binaryAssetModules)) {
     const cleanPath = fullPath.replace(/^\/android-app\//, '');
     const res = await fetch(assetUrl);
     if (res.ok) {

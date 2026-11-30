@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Deep Green Default Theme Colors -->
-    <color name="mesh_primary">#14532D</color>
-    <color name="mesh_primary_dark">#0F3D21</color>
+    <!-- Original Teal Default Theme Colors -->
+    <color name="mesh_primary">#0F766E</color>
+    <color name="mesh_primary_dark">#0B554F</color>
     <color name="mesh_surface">#FFFFFF</color>
-    <color name="mesh_background">#F0F7F2</color>
+    <color name="mesh_background">#F8FAFC</color>
     <color name="mesh_border">#E2E8F0</color>
     <color name="mesh_text_primary">#0F172A</color>
     <color name="mesh_text_secondary">#64748B</color>

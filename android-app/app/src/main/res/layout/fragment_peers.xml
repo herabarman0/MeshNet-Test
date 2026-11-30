@@ -6,33 +6,65 @@
     android:padding="12dp">
 
     <TextView
+        android:id="@+id/tv_my_peer_token"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/mesh_surface"
+        android:fontFamily="monospace"
+        android:paddingHorizontal="10dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="4dp"
+        android:text="আমার পিয়ার টোকেন: @--"
+        android:textColor="@color/mesh_primary"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
         android:id="@+id/tv_my_fingerprint"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@color/mesh_surface"
         android:fontFamily="monospace"
-        android:padding="8dp"
+        android:paddingHorizontal="10dp"
+        android:paddingBottom="8dp"
         android:text="Fingerprint: --"
-        android:textColor="@color/mesh_text_primary"
-        android:textSize="12sp" />
+        android:textColor="@color/mesh_text_secondary"
+        android:textSize="11sp" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
         android:orientation="horizontal">
 
         <Button
-            android:id="@+id/btn_copy_contact_card"
+            android:id="@+id/btn_copy_peer_token"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="আমার কার্ড কপি" />
+            android:text="@string/action_copy_token" />
+
+        <Button
+            android:id="@+id/btn_copy_contact_card"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:text="কার্ড কপি" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal">
 
         <Button
             android:id="@+id/btn_add_contact_card"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
             android:layout_weight="1"
             android:text="@string/action_add_contact" />
 
@@ -41,14 +73,27 @@
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
             android:text="@string/action_revoke_identity"
             android:textColor="@color/mesh_sos" />
     </LinearLayout>
+
+    <EditText
+        android:id="@+id/et_peer_search_user"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@color/mesh_surface"
+        android:hint="@string/hint_search_username"
+        android:inputType="textNoSuggestions"
+        android:padding="10dp"
+        android:singleLine="true"
+        android:textSize="13sp" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_peers"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="8dp"
         android:layout_weight="1" />
 </LinearLayout>

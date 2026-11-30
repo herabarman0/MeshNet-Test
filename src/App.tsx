@@ -30,6 +30,7 @@ const INITIAL_PEERS: SimPeer[] = [
     fingerprint: '7F3A 91C4 08E2 D511 44B9',
     keyChanged: false,
     keyRevoked: false,
+    autoDiscovered: true,
     x: 24,
     y: 34,
   },
@@ -44,6 +45,7 @@ const INITIAL_PEERS: SimPeer[] = [
     fingerprint: 'A19D 22F0 5B71 9C03 E812',
     keyChanged: false,
     keyRevoked: false,
+    autoDiscovered: true,
     x: 78,
     y: 32,
   },
@@ -58,6 +60,7 @@ const INITIAL_PEERS: SimPeer[] = [
     fingerprint: 'C408 E71B 33A9 11D4 8F02',
     keyChanged: false,
     keyRevoked: false,
+    autoDiscovered: true,
     x: 82,
     y: 74,
   },
@@ -72,6 +75,7 @@ const INITIAL_PEERS: SimPeer[] = [
     fingerprint: '55E1 90A2 7B4C D081 6A3F',
     keyChanged: false,
     keyRevoked: false,
+    autoDiscovered: false,
     x: 20,
     y: 76,
   },
@@ -157,9 +161,35 @@ export default function App() {
   const [pulses, setPulses] = useState<PacketPulse[]>([]);
   const [downloading, setDownloading] = useState(false);
 
-  const myUserId = 'alice';
+  const [myUserId, setMyUserId] = useState('alice');
+  const [appPassword, setAppPassword] = useState('1234');
+  const [authMode, setAuthMode] = useState<'unlocked' | 'unlock' | 'setup'>('unlocked');
+
   const myFingerprint = '9E2B 44A1 77C8 F013 62D9';
-  const myContactCard = 'meshcard://v1/alice?kem=ML-KEM-768&x25519=9e2b44a177c8f013';
+  const myContactCard = `mesh1:${myUserId}:9e2b44a177c8f013`;
+
+  const normalizeUsername = (raw: string) =>
+    raw.trim().replace(/^@+/, '').toLowerCase().replace(/[^a-z0-9_.-]/g, '');
+
+  const handleCompleteOnboarding = (rawUsername: string, password: string) => {
+    const clean = normalizeUsername(rawUsername);
+    if (!clean) return;
+    setMyUserId(clean);
+    setAppPassword(password);
+    setAuthMode('unlocked');
+    const onlineTarget = peers.find((p) => p.onlineNearby);
+    if (onlineTarget) {
+      emitPulse([clean, onlineTarget.id], `@${clean}`, '#14B8A6');
+    }
+  };
+
+  const handleUnlockApp = (password: string) => {
+    if (password === appPassword) {
+      setAuthMode('unlocked');
+      return true;
+    }
+    return false;
+  };
 
   const emitPulse = (path: string[], label: string, color: string) => {
     const id = 'pulse_' + Date.now() + Math.random();
@@ -197,7 +227,7 @@ export default function App() {
     if (isReachable) {
       const relay = peers.find((p) => p.hops === 1 && p.onlineNearby && p.id !== peerId);
       const path = hopsUsed > 1 && relay ? [myUserId, relay.id, peerId] : [myUserId, peerId];
-      emitPulse(path, type, type === 'SOS' ? '#EF4444' : '#22C55E');
+      emitPulse(path, type, type === 'SOS' ? '#EF4444' : '#14B8A6');
 
       const deliveryDelay = type === 'SOS' ? 350 : highPriority ? 550 : 900;
       setTimeout(() => {
@@ -244,7 +274,7 @@ export default function App() {
           : g
       )
     );
-    emitPulse([myUserId, 'bob'], 'GROUP', '#22C55E');
+    emitPulse([myUserId, 'bob'], 'GROUP', '#14B8A6');
   };
 
   const handleReactGroupMessage = (groupId: string, opId: string) => {
@@ -278,8 +308,9 @@ export default function App() {
     emitPulse([myUserId, 'bob'], type, '#EF4444');
   };
 
-  const handleAddPeer = (peerId: string) => {
-    if (peers.some((p) => p.id === peerId)) return;
+  const handleAddPeer = (rawPeerId: string) => {
+    const peerId = normalizeUsername(rawPeerId);
+    if (!peerId || peerId === myUserId || peers.some((p) => p.id === peerId)) return;
     setPeers((prev) => [
       ...prev,
       {
@@ -293,6 +324,7 @@ export default function App() {
         fingerprint: 'D21A 44F8 19B3 C702 88E4',
         keyChanged: false,
         keyRevoked: false,
+        autoDiscovered: true,
         x: 50,
         y: 20,
       },
@@ -319,6 +351,7 @@ export default function App() {
               ...p,
               onlineNearby: !p.onlineNearby,
               linkQuality: !p.onlineNearby ? 80 : 0,
+              autoDiscovered: !p.onlineNearby ? true : p.autoDiscovered,
             }
           : p
       )
@@ -361,7 +394,7 @@ Options: dtn=${options.dtn}, adaptive=${options.adaptive}, bulk=${options.bulk},
   const isDeepBlue = options.uiTheme === 'deep_blue';
 
   return (
-    <div className={`min-h-screen ${isDeepBlue ? 'bg-[#F0F4F8]' : 'bg-[#F0F7F2]'} text-slate-900 flex flex-col transition-colors`}>
+    <div className={`min-h-screen ${isDeepBlue ? 'bg-[#F0F4F8]' : 'bg-[#F8FAFC]'} text-slate-900 flex flex-col transition-colors`}>
       {/* Strict 3-Zone Top Bar */}
       <header className="bg-white border-b border-slate-200 px-6 py-3.5 flex items-center justify-between gap-8 sticky top-0 z-30">
         <a
@@ -392,7 +425,7 @@ Options: dtn=${options.dtn}, adaptive=${options.adaptive}, bulk=${options.bulk},
                 view === item.id
                   ? isDeepBlue
                     ? 'text-[#1E3A5F] border-[#1E3A5F]'
-                    : 'text-[#14532D] border-[#14532D]'
+                    : 'text-[#0F766E] border-[#0F766E]'
                   : 'text-slate-600 border-transparent hover:text-slate-900'
               }`}
             >
@@ -409,7 +442,7 @@ Options: dtn=${options.dtn}, adaptive=${options.adaptive}, bulk=${options.bulk},
             className={`px-4 py-2 text-xs font-semibold text-white rounded-lg transition-colors whitespace-nowrap shrink-0 flex items-center gap-2 ${
               isDeepBlue
                 ? 'bg-[#1E3A5F] hover:bg-[#162D4A]'
-                : 'bg-[#14532D] hover:bg-[#0F3D21]'
+                : 'bg-[#0F766E] hover:bg-[#0B554F]'
             }`}
           >
             <Download className="w-4 h-4" />
@@ -436,7 +469,7 @@ Options: dtn=${options.dtn}, adaptive=${options.adaptive}, bulk=${options.bulk},
               view === item.id
                 ? isDeepBlue
                   ? 'bg-[#1E3A5F] text-white'
-                  : 'bg-[#14532D] text-white'
+                  : 'bg-[#0F766E] text-white'
                 : 'bg-slate-100 text-slate-700'
             }`}
           >
@@ -460,7 +493,7 @@ Options: dtn=${options.dtn}, adaptive=${options.adaptive}, bulk=${options.bulk},
               <span aria-hidden="true">·</span>
               <span>Java 17</span>
               <span aria-hidden="true">·</span>
-              <span>Min SDK 26</span>
+              <span>Min SDK 24</span>
               <span aria-hidden="true">·</span>
               <span className="tabular-nums">{androidProjectFiles.length} Source Files</span>
             </div>
@@ -470,14 +503,14 @@ Options: dtn=${options.dtn}, adaptive=${options.adaptive}, bulk=${options.bulk},
             <div className="flex items-center gap-1 p-1 bg-slate-200/70 rounded-lg">
               <button
                 type="button"
-                onClick={() => setOptions((prev) => ({ ...prev, uiTheme: 'deep_green' }))}
+                onClick={() => setOptions((prev) => ({ ...prev, uiTheme: 'teal' }))}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                   !isDeepBlue
-                    ? 'bg-[#14532D] text-white shadow-sm'
+                    ? 'bg-[#0F766E] text-white shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                Deep Green
+                Original Teal
               </button>
               <button
                 type="button"
@@ -496,7 +529,7 @@ Options: dtn=${options.dtn}, adaptive=${options.adaptive}, bulk=${options.bulk},
               type="button"
               onClick={() => setView('source')}
               className={`text-xs font-semibold whitespace-nowrap shrink-0 ${
-                isDeepBlue ? 'text-[#1E3A5F] hover:text-[#152943]' : 'text-[#14532D] hover:text-[#0F3D21]'
+                isDeepBlue ? 'text-[#1E3A5F] hover:text-[#152943]' : 'text-[#0F766E] hover:text-[#0B554F]'
               }`}
             >
               Browse Java &amp; XML Source →
@@ -511,6 +544,8 @@ Options: dtn=${options.dtn}, adaptive=${options.adaptive}, bulk=${options.bulk},
                 myUserId={myUserId}
                 myFingerprint={myFingerprint}
                 myContactCard={myContactCard}
+                authMode={authMode}
+                appPasswordHint={appPassword}
                 options={options}
                 peers={peers}
                 messages={messages}
@@ -525,6 +560,9 @@ Options: dtn=${options.dtn}, adaptive=${options.adaptive}, bulk=${options.bulk},
                 onAddPeer={handleAddPeer}
                 onAcceptKey={handleAcceptKey}
                 onRevokeKey={handleRevokeKey}
+                onSetAuthMode={setAuthMode}
+                onCompleteOnboarding={handleCompleteOnboarding}
+                onUnlockApp={handleUnlockApp}
               />
             </div>
 

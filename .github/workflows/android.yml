@@ -53,12 +53,18 @@ jobs:
             echo "dir=." >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Prepare release signing keystore
-        if: matrix.variant == 'release'
+      - name: Cache signing keystore across runs
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/meshnet-ci-keys
+          key: meshnet-keystore-v2-${{ github.repository }}
+
+      - name: Prepare consistent signing keystore
         run: |
-          if [ -z "${RELEASE_STORE_FILE:-}" ]; then
-            PASS="meshnet-${GITHUB_RUN_ID:-build}"
-            KEYSTORE_PATH="${RUNNER_TEMP}/meshnet-release.jks"
+          mkdir -p "$HOME/.android/meshnet-ci-keys"
+          KEYSTORE_PATH="$HOME/.android/meshnet-ci-keys/meshnet-release.jks"
+          PASS="meshnet-ci-release"
+          if [ ! -f "$KEYSTORE_PATH" ]; then
             keytool -genkeypair -noprompt \
               -keystore "$KEYSTORE_PATH" \
               -storepass "$PASS" \
@@ -66,15 +72,21 @@ jobs:
               -alias meshnet \
               -keyalg RSA -keysize 2048 -validity 10000 \
               -dname "CN=MeshNet, OU=Mobile, O=MeshNet, L=Dhaka, ST=Dhaka, C=BD"
-            echo "RELEASE_STORE_FILE=$KEYSTORE_PATH" >> "$GITHUB_ENV"
-            echo "RELEASE_STORE_PASSWORD=$PASS" >> "$GITHUB_ENV"
-            echo "RELEASE_KEY_ALIAS=meshnet" >> "$GITHUB_ENV"
-            echo "RELEASE_KEY_PASSWORD=$PASS" >> "$GITHUB_ENV"
           fi
+          echo "RELEASE_STORE_FILE=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+          echo "RELEASE_STORE_PASSWORD=$PASS" >> "$GITHUB_ENV"
+          echo "RELEASE_KEY_ALIAS=meshnet" >> "$GITHUB_ENV"
+          echo "RELEASE_KEY_PASSWORD=$PASS" >> "$GITHUB_ENV"
 
       - name: Build ${{ matrix.variant }} APK
         working-directory: ${{ steps.project.outputs.dir }}
-        run: gradle ${{ matrix.gradle_task }} --no-daemon --stacktrace --console=plain
+        run: |
+          if [ -f "./gradlew" ]; then
+            chmod +x ./gradlew
+            ./gradlew ${{ matrix.gradle_task }} --no-daemon --stacktrace --console=plain
+          else
+            gradle ${{ matrix.gradle_task }} --no-daemon --stacktrace --console=plain
+          fi
 
       - name: Verify signed APK
         working-directory: ${{ steps.project.outputs.dir }}

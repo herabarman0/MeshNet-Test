@@ -33,9 +33,11 @@ public class SettingsActivity extends AppCompatActivity {
         toolbar.setNavigationOnClickListener(v -> finish());
 
         EditText etUserId = findViewById(R.id.et_user_id);
+        EditText etNewPassword = findViewById(R.id.et_new_password);
         EditText etServerUrl = findViewById(R.id.et_server_url);
         EditText etSpillBudget = findViewById(R.id.et_spill_budget);
 
+        SwitchMaterial swPassLock = findViewById(R.id.sw_pass_lock);
         SwitchMaterial swDtn = findViewById(R.id.sw_dtn);
         SwitchMaterial swAdaptive = findViewById(R.id.sw_adaptive);
         SwitchMaterial swBulk = findViewById(R.id.sw_bulk);
@@ -51,10 +53,11 @@ public class SettingsActivity extends AppCompatActivity {
         SwitchMaterial swDeepBlue = findViewById(R.id.sw_deep_blue_theme);
         SwitchMaterial swBgService = findViewById(R.id.sw_bg_service);
 
-        etUserId.setText(cfg.getUserId());
+        etUserId.setText(cfg.getPeerToken());
         etServerUrl.setText(cfg.getServerUrl());
         etSpillBudget.setText(String.valueOf(cfg.getSpillBudgetBytesPerSec()));
 
+        swPassLock.setChecked(cfg.isPasswordLockEnabled());
         swDeepBlue.setChecked(cfg.isDeepBlueTheme());
         swDtn.setChecked(cfg.isDtnEnabled());
         swAdaptive.setChecked(cfg.isAdaptiveEnabled());
@@ -72,8 +75,15 @@ public class SettingsActivity extends AppCompatActivity {
 
         Button btnSaveApply = findViewById(R.id.btn_save_apply_options);
         btnSaveApply.setOnClickListener(v -> {
-            String newId = etUserId.getText().toString().trim();
-            if (!newId.isEmpty()) cfg.setUserId(newId);
+            cfg.setPasswordLockEnabled(swPassLock.isChecked());
+            String newPass = etNewPassword.getText().toString();
+            if (!newPass.isEmpty()) {
+                if (newPass.length() < 4) {
+                    etNewPassword.setError("কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন");
+                    return;
+                }
+                cfg.updatePassword(newPass);
+            }
             cfg.setServerUrl(etServerUrl.getText().toString().trim());
             try {
                 cfg.setSpillBudgetBytesPerSec(Integer.parseInt(etSpillBudget.getText().toString().trim()));
@@ -92,7 +102,7 @@ public class SettingsActivity extends AppCompatActivity {
             cfg.setSignedMiniAppsEnabled(swSignedMiniApps.isChecked());
             cfg.setDirectEnabled(swDirect.isChecked());
             cfg.setBackgroundServiceEnabled(swBgService.isChecked());
-            cfg.setUiTheme(swDeepBlue.isChecked() ? "deep_blue" : "deep_green");
+            cfg.setUiTheme(swDeepBlue.isChecked() ? "deep_blue" : "teal");
 
             engine.restartMesh();
             Toast.makeText(this, R.string.toast_options_applied, Toast.LENGTH_SHORT).show();

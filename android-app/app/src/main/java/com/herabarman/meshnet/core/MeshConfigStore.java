@@ -2,15 +2,27 @@ package com.herabarman.meshnet.core;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.util.Base64;
 
-import java.util.UUID;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.SecureRandom;
+import java.util.Locale;
+
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.PBEKeySpec;
 
 public class MeshConfigStore {
 
     private static final String PREFS_NAME = "meshnet_config_prefs";
 
+    private static final String KEY_ONBOARDED = "app_onboarded";
     private static final String KEY_USER_ID = "user_id";
     private static final String KEY_DISPLAY_NAME = "display_name";
+    private static final String KEY_PASS_HASH = "app_pass_hash";
+    private static final String KEY_PASS_SALT = "app_pass_salt";
+    private static final String KEY_PASS_LOCK_ENABLED = "app_pass_lock_enabled";
+
     private static final String KEY_DTN = "opt_dtn";
     private static final String KEY_ADAPTIVE = "opt_adaptive";
     private static final String KEY_BULK = "opt_bulk";
@@ -28,30 +40,137 @@ public class MeshConfigStore {
     private static final String KEY_BG_SERVICE = "opt_bg_service";
     private static final String KEY_UI_THEME = "ui_theme";
 
+    private static final int PBKDF2_ITERATIONS = 10_000;
+    private static final int HASH_BITS = 256;
+
     private final SharedPreferences prefs;
 
     public MeshConfigStore(Context context) {
         this.prefs = context.getApplicationContext().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
     }
 
-    public String getUserId() {
-        String existing = prefs.getString(KEY_USER_ID, null);
-        if (existing == null || existing.trim().isEmpty()) {
-            existing = "user_" + UUID.randomUUID().toString().substring(0, 6);
-            prefs.edit().putString(KEY_USER_ID, existing).apply();
+    public static String normalizeUsername(String raw) {
+        if (raw == null) return "";
+        String cleaned = raw.trim().toLowerCase(Locale.US);
+        if (cleaned.startsWith("@")) {
+            cleaned = cleaned.substring(1);
         }
-        return existing;
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < cleaned.length(); i++) {
+            char c = cleaned.charAt(i);
+            if ((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_' || c == '.' || c == '-') {
+                sb.append(c);
+            }
+        }
+        return sb.toString();
     }
 
-    public void setUserId(String userId) {
-        prefs.edit().putString(KEY_USER_ID, userId.trim()).apply();
+    public static boolean isValidUsername(String username) {
+        String norm = normalizeUsername(username);
+        return norm.length() >= 3 && norm.length() <= 24;
+    }
+
+    public boolean isOnboarded() {
+        String id = prefs.getString(KEY_USER_ID, null);
+        return prefs.getBoolean(KEY_ONBOARDED, false) && id != null && !id.trim().isEmpty();
+    }
+
+    public synchronized boolean completeOnboarding(String rawUsername, String rawDisplayName, String password) {
+        if (isOnboarded()) {
+            return false; // Username is permanently locked once set
+        }
+        String username = normalizeUsername(rawUsername);
+        if (!isValidUsername(username) || password == null || password.length() < 4) {
+            return false;
+        }
+        String display = (rawDisplayName != null && !rawDisplayName.trim().isEmpty())
+                ? rawDisplayName.trim()
+                : username;
+
+        byte[] salt = new byte[16];
+        new SecureRandom().nextBytes(salt);
+        byte[] hash = hashPassword(password, salt);
+
+        prefs.edit()
+                .putString(KEY_USER_ID, username)
+                .putString(KEY_DISPLAY_NAME, display)
+                .putString(KEY_PASS_SALT, Base64.encodeToString(salt, Base64.NO_WRAP))
+                .putString(KEY_PASS_HASH, Base64.encodeToString(hash, Base64.NO_WRAP))
+                .putBoolean(KEY_PASS_LOCK_ENABLED, true)
+                .putBoolean(KEY_ONBOARDED, true)
+                .apply();
+        return true;
+    }
+
+    public boolean verifyPassword(String candidate) {
+        if (candidate == null) return false;
+        String saltB64 = prefs.getString(KEY_PASS_SALT, null);
+        String hashB64 = prefs.getString(KEY_PASS_HASH, null);
+        if (saltB64 == null || hashB64 == null) return false;
+        try {
+            byte[] salt = Base64.decode(saltB64, Base64.NO_WRAP);
+            byte[] expected = Base64.decode(hashB64, Base64.NO_WRAP);
+            byte[] actual = hashPassword(candidate, salt);
+            return MessageDigest.isEqual(expected, actual);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public boolean updatePassword(String newPassword) {
+        if (newPassword == null || newPassword.length() < 4) return false;
+        byte[] salt = new byte[16];
+        new SecureRandom().nextBytes(salt);
+        byte[] hash = hashPassword(newPassword, salt);
+        prefs.edit()
+                .putString(KEY_PASS_SALT, Base64.encodeToString(salt, Base64.NO_WRAP))
+                .putString(KEY_PASS_HASH, Base64.encodeToString(hash, Base64.NO_WRAP))
+                .putBoolean(KEY_PASS_LOCK_ENABLED, true)
+                .apply();
+        return true;
+    }
+
+    private static byte[] hashPassword(String password, byte[] salt) {
+        try {
+            PBEKeySpec spec = new PBEKeySpec(password.toCharArray(), salt, PBKDF2_ITERATIONS, HASH_BITS);
+            SecretKeyFactory factory = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
+            return factory.generateSecret(spec).getEncoded();
+        } catch (Exception fallback) {
+            try {
+                MessageDigest md = MessageDigest.getInstance("SHA-256");
+                md.update(salt);
+                return md.digest(password.getBytes(StandardCharsets.UTF_8));
+            } catch (Exception ex) {
+                throw new IllegalStateException(ex);
+            }
+        }
+    }
+
+    public boolean isPasswordLockEnabled() {
+        return prefs.getBoolean(KEY_PASS_LOCK_ENABLED, true);
+    }
+
+    public void setPasswordLockEnabled(boolean enabled) {
+        prefs.edit().putBoolean(KEY_PASS_LOCK_ENABLED, enabled).apply();
+    }
+
+    public String getUserId() {
+        String existing = prefs.getString(KEY_USER_ID, null);
+        return existing != null ? existing : "";
+    }
+
+    public String getPeerToken() {
+        String u = getUserId();
+        return u.isEmpty() ? "" : "@" + u;
     }
 
     public String getDisplayName() {
-        return prefs.getString(KEY_DISPLAY_NAME, "MeshNode");
+        String dn = prefs.getString(KEY_DISPLAY_NAME, null);
+        return (dn != null && !dn.isEmpty()) ? dn : getUserId();
     }
 
     public void setDisplayName(String name) {
+        if (name == null || name.trim().isEmpty()) return;
         prefs.edit().putString(KEY_DISPLAY_NAME, name.trim()).apply();
     }
 
@@ -100,9 +219,9 @@ public class MeshConfigStore {
     public boolean isBackgroundServiceEnabled() { return prefs.getBoolean(KEY_BG_SERVICE, true); }
     public void setBackgroundServiceEnabled(boolean v) { prefs.edit().putBoolean(KEY_BG_SERVICE, v).apply(); }
 
-    public String getUiTheme() { return prefs.getString(KEY_UI_THEME, "deep_green"); }
+    public String getUiTheme() { return prefs.getString(KEY_UI_THEME, "teal"); }
     public void setUiTheme(String theme) {
-        prefs.edit().putString(KEY_UI_THEME, "deep_blue".equals(theme) ? "deep_blue" : "deep_green").apply();
+        prefs.edit().putString(KEY_UI_THEME, "deep_blue".equals(theme) ? "deep_blue" : "teal").apply();
     }
 
     public boolean isDeepBlueTheme() {
