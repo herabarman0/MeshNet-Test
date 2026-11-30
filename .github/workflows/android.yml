@@ -45,7 +45,7 @@ jobs:
         run: |
           if [ -d "$ANDROID_HOME/cmdline-tools/latest/bin" ]; then
             yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
-            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" > /dev/null 2>&1 || true
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" || true
           fi
 
       - name: Detect Android project root
@@ -62,13 +62,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
-        run: |
-          if [ -f "./gradlew" ]; then
-            chmod +x ./gradlew
-            ./gradlew ${{ matrix.gradle_task }} --no-daemon --stacktrace --console=plain
-          else
-            gradle ${{ matrix.gradle_task }} --no-daemon --stacktrace --console=plain
-          fi
+        run: gradle ${{ matrix.gradle_task }} --no-daemon --stacktrace --console=plain
 
       - name: Upload ${{ matrix.variant }} APK Artifact
         uses: actions/upload-artifact@v4
