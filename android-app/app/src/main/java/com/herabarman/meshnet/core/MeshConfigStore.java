@@ -100,9 +100,9 @@ public class MeshConfigStore {
     public boolean isBackgroundServiceEnabled() { return prefs.getBoolean(KEY_BG_SERVICE, true); }
     public void setBackgroundServiceEnabled(boolean v) { prefs.edit().putBoolean(KEY_BG_SERVICE, v).apply(); }
 
-    public String getUiTheme() { return prefs.getString(KEY_UI_THEME, "teal"); }
+    public String getUiTheme() { return prefs.getString(KEY_UI_THEME, "deep_green"); }
     public void setUiTheme(String theme) {
-        prefs.edit().putString(KEY_UI_THEME, "deep_blue".equals(theme) ? "deep_blue" : "teal").apply();
+        prefs.edit().putString(KEY_UI_THEME, "deep_blue".equals(theme) ? "deep_blue" : "deep_green").apply();
     }
 
     public boolean isDeepBlueTheme() {

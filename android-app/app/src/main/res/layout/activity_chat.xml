@@ -13,7 +13,7 @@
         android:background="@color/mesh_primary"
         app:navigationIcon="@android:drawable/ic_media_previous"
         app:titleTextColor="@android:color/white"
-        app:subtitleTextColor="#CCFBF1" />
+        app:subtitleTextColor="#BBF7D0" />
 
     <LinearLayout
         android:id="@+id/banner_key_warning"

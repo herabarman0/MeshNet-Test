@@ -16,7 +16,7 @@
             android:background="@color/mesh_primary"
             app:title="@string/app_name"
             app:titleTextColor="@android:color/white"
-            app:subtitleTextColor="#CCFBF1" />
+            app:subtitleTextColor="#BBF7D0" />
     </com.google.android.material.appbar.AppBarLayout>
 
     <FrameLayout

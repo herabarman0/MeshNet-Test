@@ -1,4 +1,4 @@
-export type UiTheme = 'teal' | 'deep_blue';
+export type UiTheme = 'deep_green' | 'deep_blue';
 
 export interface MeshOptionsState {
   dtn: boolean;
@@ -33,7 +33,7 @@ export const DEFAULT_MESH_OPTIONS: MeshOptionsState = {
   signedMiniApps: false,
   direct: false,
   backgroundService: true,
-  uiTheme: 'teal',
+  uiTheme: 'deep_green',
 };
 
 export interface SimPeer {

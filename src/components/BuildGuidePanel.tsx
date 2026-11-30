@@ -17,7 +17,7 @@ export const BuildGuidePanel: React.FC = () => {
         <ol className="space-y-4 text-sm text-slate-700 list-decimal list-inside">
           <li>
             <span className="font-semibold text-slate-900">ZIP ডাউনলোড ও আনজিপ করুন:</span>{' '}
-            উপরে ডানদিকের <span className="font-medium text-teal-700">Download Project ZIP</span> বাটনে ক্লিক করে <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">MeshNet-Android-v1.0.2.zip</code> নামিয়ে আনজিপ করুন।
+            উপরে ডানদিকের <span className="font-medium text-[#14532D]">Download Project ZIP</span> বাটনে ক্লিক করে <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">MeshNet-Android-v1.0.2.zip</code> নামিয়ে আনজিপ করুন।
           </li>
           <li>
             <span className="font-semibold text-slate-900">Android Studio-তে ওপেন করুন:</span>{' '}
@@ -33,7 +33,7 @@ export const BuildGuidePanel: React.FC = () => {
           </li>
           <li>
             <span className="font-semibold text-slate-900">GitHub Actions দিয়ে অটোমেটিক APK বিল্ড:</span>{' '}
-            প্রজেক্টটিতে <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">.github/workflows/android.yml</code> ম্যাট্রিক্স ওয়ার্কফ্লো যুক্ত করা আছে। কোনো অতিরিক্ত সিক্রেট ছাড়াই GitHub-এ push করলে JDK 17 ও Gradle 8.7 দিয়ে স্বয়ংক্রিয়ভাবে <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">app-debug.apk</code> এবং <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">app-release-unsigned.apk</code> তৈরি হয়ে Actions Artifacts-এ পাওয়া যাবে।
+            প্রজেক্টটিতে <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">.github/workflows/android.yml</code> ম্যাট্রিক্স ওয়ার্কফ্লো যুক্ত করা আছে। কোনো অতিরিক্ত সিক্রেট ছাড়াই GitHub-এ push করলে JDK 17 ও Gradle 8.7 দিয়ে স্বয়ংক্রিয়ভাবে সাইন করা <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">app-debug.apk</code> এবং <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">app-release.apk</code> তৈরি হয়ে Actions Artifacts-এ পাওয়া যাবে (সরাসরি ফোনে ইনস্টলযোগ্য)।
           </li>
         </ol>
       </div>

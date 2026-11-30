@@ -61,9 +61,9 @@ export const MeshTopologyCanvas: React.FC<MeshTopologyCanvasProps> = ({
         : 'DTN Carry-Forward Only'
     : 'BLE + Nearby + Wi-Fi Direct';
 
-  const primaryAccentHex = isDeepBlue ? '#3B82F6' : '#14B8A6';
-  const nodeFillHex = isDeepBlue ? '#1E3A5F' : '#0F766E';
-  const meStrokeHex = isDeepBlue ? '#93C5FD' : '#5EEAD4';
+  const primaryAccentHex = isDeepBlue ? '#3B82F6' : '#22C55E';
+  const nodeFillHex = isDeepBlue ? '#1E3A5F' : '#14532D';
+  const meStrokeHex = isDeepBlue ? '#93C5FD' : '#86EFAC';
 
   return (
     <div className="bg-white border border-slate-200 rounded-xl flex flex-col h-full overflow-hidden">
@@ -123,7 +123,7 @@ export const MeshTopologyCanvas: React.FC<MeshTopologyCanvasProps> = ({
                   ? 'rgba(217,119,6,0.25)'
                   : isDeepBlue
                     ? 'rgba(59,130,246,0.24)'
-                    : 'rgba(20,184,166,0.22)'
+                    : 'rgba(34,197,94,0.24)'
               }
               strokeDasharray="1.5 1.5"
               strokeWidth="0.4"
@@ -361,7 +361,7 @@ export const MeshTopologyCanvas: React.FC<MeshTopologyCanvasProps> = ({
                       hoveredLink.linkQuality >= 75
                         ? isDeepBlue
                           ? 'bg-blue-400'
-                          : 'bg-teal-400'
+                          : 'bg-green-400'
                         : hoveredLink.linkQuality > 0
                           ? 'bg-amber-400'
                           : 'bg-slate-500'
@@ -403,7 +403,7 @@ export const MeshTopologyCanvas: React.FC<MeshTopologyCanvasProps> = ({
             <div className="text-[11px] text-slate-500">Delivered</div>
             <div
               className={`text-base font-semibold tabular-nums font-mono ${
-                isDeepBlue ? 'text-[#1E3A5F]' : 'text-teal-700'
+                isDeepBlue ? 'text-[#1E3A5F]' : 'text-[#14532D]'
               }`}
             >
               {deliveredCount}
@@ -432,7 +432,7 @@ export const MeshTopologyCanvas: React.FC<MeshTopologyCanvasProps> = ({
             </button>
           ))}
           <span className="text-[11px] text-slate-500 ml-auto flex items-center gap-1">
-            <ShieldCheck className={`w-3.5 h-3.5 ${isDeepBlue ? 'text-[#1E3A5F]' : 'text-teal-700'}`} />
+            <ShieldCheck className={`w-3.5 h-3.5 ${isDeepBlue ? 'text-[#1E3A5F]' : 'text-[#14532D]'}`} />
             Flood protection active
           </span>
         </div>

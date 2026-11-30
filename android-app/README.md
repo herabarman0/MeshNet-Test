@@ -15,7 +15,7 @@ Offline-first encrypted mesh networking app for Android written in Java with **d
 - **Background Foreground Service**: `MeshService.configure(...)` + `MeshService.batteryExemptionIntent(...)`.
 
 ## Build Instructions
-1. Open this `android-app` folder in **Android Studio** or run `./gradlew assembleDebug`.
+1. Open this `android-app` folder in **Android Studio** or run `./gradlew assembleDebug` / `./gradlew assembleRelease` (both variants are signed and installable on phones).
 2. All SDK modules (`:core`, `:kit`, `:android-kit`) are included directly in `settings.gradle`—just sync Gradle (`google()` + `mavenCentral()` only).
-3. GitHub Actions (`.github/workflows/android.yml`) builds both Debug and Release APKs automatically without any secret tokens.
-4. Run on two or more physical Android devices (API 26+) to test live Bluetooth/Wi-Fi mesh messaging.
+3. GitHub Actions (`.github/workflows/android.yml`) builds and signs both Debug (`app-debug.apk`) and Release (`app-release.apk`) APKs automatically without any secret tokens.
+4. Run on two or more physical Android devices (API 26+) to test live Bluetooth/Wi-Fi mesh messaging (Deep Green default theme, optional Deep Blue in Settings).

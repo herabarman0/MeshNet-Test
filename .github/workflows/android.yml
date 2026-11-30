@@ -17,10 +17,10 @@ jobs:
         include:
           - variant: debug
             gradle_task: assembleDebug
-            apk_path: app/build/outputs/apk/debug/*.apk
+            apk_path: app/build/outputs/apk/debug/app-debug.apk
           - variant: release
             gradle_task: assembleRelease
-            apk_path: app/build/outputs/apk/release/*.apk
+            apk_path: app/build/outputs/apk/release/app-release.apk
 
     steps:
       - name: Checkout repository
@@ -53,9 +53,36 @@ jobs:
             echo "dir=." >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Prepare release signing keystore
+        if: matrix.variant == 'release'
+        run: |
+          if [ -z "${RELEASE_STORE_FILE:-}" ]; then
+            PASS="meshnet-${GITHUB_RUN_ID:-build}"
+            KEYSTORE_PATH="${RUNNER_TEMP}/meshnet-release.jks"
+            keytool -genkeypair -noprompt \
+              -keystore "$KEYSTORE_PATH" \
+              -storepass "$PASS" \
+              -keypass "$PASS" \
+              -alias meshnet \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=MeshNet, OU=Mobile, O=MeshNet, L=Dhaka, ST=Dhaka, C=BD"
+            echo "RELEASE_STORE_FILE=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+            echo "RELEASE_STORE_PASSWORD=$PASS" >> "$GITHUB_ENV"
+            echo "RELEASE_KEY_ALIAS=meshnet" >> "$GITHUB_ENV"
+            echo "RELEASE_KEY_PASSWORD=$PASS" >> "$GITHUB_ENV"
+          fi
+
       - name: Build ${{ matrix.variant }} APK
         working-directory: ${{ steps.project.outputs.dir }}
         run: gradle ${{ matrix.gradle_task }} --no-daemon --stacktrace --console=plain
+
+      - name: Verify signed APK
+        working-directory: ${{ steps.project.outputs.dir }}
+        run: |
+          test -f "${{ matrix.apk_path }}"
+          if [ -x "$ANDROID_HOME/build-tools/34.0.0/apksigner" ]; then
+            "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose "${{ matrix.apk_path }}"
+          fi
 
       - name: Upload ${{ matrix.variant }} APK Artifact
         uses: actions/upload-artifact@v4

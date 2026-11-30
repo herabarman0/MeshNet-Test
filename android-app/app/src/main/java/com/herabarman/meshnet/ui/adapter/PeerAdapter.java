@@ -82,7 +82,7 @@ public class PeerAdapter extends RecyclerView.Adapter<PeerAdapter.PeerVH> {
 
             if (peer.isOnlineNearby()) {
                 tvStatus.setText("Mesh · " + peer.getLinkQualityPercent() + "%");
-                tvStatus.setTextColor(0xFF0F766E);
+                tvStatus.setTextColor(0xFF14532D);
             } else {
                 tvStatus.setText("DTN Relay");
                 tvStatus.setTextColor(0xFF64748B);

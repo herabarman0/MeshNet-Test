@@ -88,12 +88,12 @@ export const AndroidPhonePreview: React.FC<AndroidPhonePreviewProps> = ({
   const activeGroup = groups.find((g) => g.id === activeGroupId) || null;
   const isDeepBlue = options.uiTheme === 'deep_blue';
 
-  const statusBarCls = isDeepBlue ? 'bg-[#152943] text-slate-200' : 'bg-teal-800 text-teal-100';
-  const headerBarCls = isDeepBlue ? 'bg-[#1E3A5F] text-white' : 'bg-teal-700 text-white';
-  const headerSubCls = isDeepBlue ? 'text-slate-200' : 'text-teal-100';
-  const headerHoverCls = isDeepBlue ? 'hover:bg-[#284B76]' : 'hover:bg-teal-600';
-  const primaryBtnCls = isDeepBlue ? 'bg-[#1E3A5F] hover:bg-[#162D4A] text-white' : 'bg-teal-700 hover:bg-teal-800 text-white';
-  const accentTextCls = isDeepBlue ? 'text-[#1E3A5F]' : 'text-teal-700';
+  const statusBarCls = isDeepBlue ? 'bg-[#152943] text-slate-200' : 'bg-[#0F3D21] text-green-100';
+  const headerBarCls = isDeepBlue ? 'bg-[#1E3A5F] text-white' : 'bg-[#14532D] text-white';
+  const headerSubCls = isDeepBlue ? 'text-slate-200' : 'text-green-100';
+  const headerHoverCls = isDeepBlue ? 'hover:bg-[#284B76]' : 'hover:bg-[#166534]';
+  const primaryBtnCls = isDeepBlue ? 'bg-[#1E3A5F] hover:bg-[#162D4A] text-white' : 'bg-[#14532D] hover:bg-[#0F3D21] text-white';
+  const accentTextCls = isDeepBlue ? 'text-[#1E3A5F]' : 'text-[#14532D]';
 
   const peerMessages = activePeer
     ? messages.filter((m) => m.peerId === activePeer.id)
@@ -108,7 +108,7 @@ export const AndroidPhonePreview: React.FC<AndroidPhonePreviewProps> = ({
   return (
     <div className="mx-auto w-full max-w-[380px] bg-slate-900 rounded-[36px] p-3 border border-slate-800 shadow-lg">
       {/* Inner Android Viewport */}
-      <div className={`${isDeepBlue ? 'bg-[#EFF4F9]' : 'bg-slate-50'} rounded-[28px] overflow-hidden flex flex-col h-[680px] border border-slate-700/40`}>
+      <div className={`${isDeepBlue ? 'bg-[#EFF4F9]' : 'bg-[#F0F7F2]'} rounded-[28px] overflow-hidden flex flex-col h-[680px] border border-slate-700/40`}>
         {/* Android Status Bar */}
         <div className={`${statusBarCls} px-4 py-1.5 flex items-center justify-between text-[10px] font-mono transition-colors`}>
           <span>{options.backgroundService ? 'MeshService Active' : 'Mesh Foreground'}</span>
@@ -166,7 +166,7 @@ export const AndroidPhonePreview: React.FC<AndroidPhonePreviewProps> = ({
         )}
 
         {/* Main Scrollable Content */}
-        <div className={`flex-1 overflow-y-auto ${isDeepBlue ? 'bg-[#EFF4F9]' : 'bg-slate-50'}`}>
+        <div className={`flex-1 overflow-y-auto ${isDeepBlue ? 'bg-[#EFF4F9]' : 'bg-[#F0F7F2]'}`}>
           {/* 1-to-1 Chat Thread */}
           {activePeer && (
             <div className="flex flex-col h-full">
@@ -204,7 +204,7 @@ export const AndroidPhonePreview: React.FC<AndroidPhonePreviewProps> = ({
                             : msg.outgoing
                               ? isDeepBlue
                                 ? 'bg-[#1E3A5F] text-white'
-                                : 'bg-teal-700 text-white'
+                                : 'bg-[#14532D] text-white'
                               : 'bg-white border border-slate-200 text-slate-900'
                         }`}
                       >
@@ -214,7 +214,7 @@ export const AndroidPhonePreview: React.FC<AndroidPhonePreviewProps> = ({
                           </div>
                         )}
                         {msg.highPriority && msg.type !== 'SOS' && (
-                          <div className={`text-[10px] font-semibold mb-0.5 ${isDeepBlue ? 'text-sky-200' : 'text-teal-200'}`}>
+                          <div className={`text-[10px] font-semibold mb-0.5 ${isDeepBlue ? 'text-sky-200' : 'text-green-200'}`}>
                             PRIORITY_HIGH
                           </div>
                         )}
@@ -231,7 +231,7 @@ export const AndroidPhonePreview: React.FC<AndroidPhonePreviewProps> = ({
                         <div className="leading-relaxed">{msg.text}</div>
                         <div
                           className={`mt-1 text-[10px] flex items-center justify-end gap-1 ${
-                            msg.outgoing ? (isDeepBlue ? 'text-slate-300' : 'text-teal-100') : 'text-slate-400'
+                            msg.outgoing ? (isDeepBlue ? 'text-slate-300' : 'text-green-100') : 'text-slate-400'
                           }`}
                         >
                           <span>
@@ -320,7 +320,7 @@ export const AndroidPhonePreview: React.FC<AndroidPhonePreviewProps> = ({
                       }
                     }}
                     placeholder="অফলাইন মেসেজ লিখুন..."
-                    className="flex-1 text-xs border border-slate-200 rounded-lg px-2.5 py-2 focus:outline-none focus:border-teal-600"
+                    className="flex-1 text-xs border border-slate-200 rounded-lg px-2.5 py-2 focus:outline-none focus:border-[#14532D]"
                   />
                   <button
                     type="button"
@@ -358,7 +358,7 @@ export const AndroidPhonePreview: React.FC<AndroidPhonePreviewProps> = ({
                   <div
                     key={gm.opId}
                     onClick={() => onReactGroupMessage(activeGroup.id, gm.opId)}
-                    className="bg-white border border-slate-200 rounded-xl p-2.5 cursor-pointer hover:border-teal-300"
+                    className="bg-white border border-slate-200 rounded-xl p-2.5 cursor-pointer hover:border-green-300"
                   >
                     <div className="flex items-center justify-between text-[11px] text-slate-500">
                       <span className="font-semibold text-slate-800">{gm.author}</span>
@@ -376,7 +376,7 @@ export const AndroidPhonePreview: React.FC<AndroidPhonePreviewProps> = ({
                           {emoji} {count}
                         </span>
                       ))}
-                      <span className="text-[10px] text-teal-700 ml-auto">Tap to react 👍</span>
+                      <span className={`text-[10px] ml-auto ${accentTextCls}`}>Tap to react 👍</span>
                     </div>
                   </div>
                 ))}
@@ -417,7 +417,7 @@ export const AndroidPhonePreview: React.FC<AndroidPhonePreviewProps> = ({
                     onClick={() => setActivePeerId(peer.id)}
                     className="w-full px-3.5 py-3 flex items-center gap-3 hover:bg-white transition-colors text-left"
                   >
-                    <div className={`w-10 h-10 rounded-xl text-white flex items-center justify-center font-semibold text-sm shrink-0 ${isDeepBlue ? 'bg-[#1E3A5F]' : 'bg-teal-700'}`}>
+                    <div className={`w-10 h-10 rounded-xl text-white flex items-center justify-center font-semibold text-sm shrink-0 ${isDeepBlue ? 'bg-[#1E3A5F]' : 'bg-[#14532D]'}`}>
                       {peer.name.slice(0, 1).toUpperCase()}
                     </div>
                     <div className="min-w-0 flex-1">
@@ -482,7 +482,7 @@ export const AndroidPhonePreview: React.FC<AndroidPhonePreviewProps> = ({
                     key={g.id}
                     type="button"
                     onClick={() => setActiveGroupId(g.id)}
-                    className="w-full text-left bg-white border border-slate-200 rounded-xl p-3 hover:border-teal-400 transition-colors"
+                    className="w-full text-left bg-white border border-slate-200 rounded-xl p-3 hover:border-green-600 transition-colors"
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-semibold text-slate-900">{g.name}</span>

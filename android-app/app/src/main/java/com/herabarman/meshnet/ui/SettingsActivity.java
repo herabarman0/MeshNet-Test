@@ -92,7 +92,7 @@ public class SettingsActivity extends AppCompatActivity {
             cfg.setSignedMiniAppsEnabled(swSignedMiniApps.isChecked());
             cfg.setDirectEnabled(swDirect.isChecked());
             cfg.setBackgroundServiceEnabled(swBgService.isChecked());
-            cfg.setUiTheme(swDeepBlue.isChecked() ? "deep_blue" : "teal");
+            cfg.setUiTheme(swDeepBlue.isChecked() ? "deep_blue" : "deep_green");
 
             engine.restartMesh();
             Toast.makeText(this, R.string.toast_options_applied, Toast.LENGTH_SHORT).show();
