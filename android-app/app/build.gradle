@@ -39,8 +39,10 @@ android {
 }
 
 dependencies {
-    // MeshNet CoreEngine Offline Mesh SDK v1.0.2
-    implementation "com.herabarman.meshnet:meshnet-coreengine-android:1.0.2"
+    // Direct local MeshNet CoreEngine SDK modules (from herabarman0/meshnet-lite)
+    implementation project(':core')
+    implementation project(':kit')
+    implementation project(':android-kit')
 
     implementation 'androidx.appcompat:appcompat:1.7.0'
     implementation 'com.google.android.material:material:1.12.0'

@@ -11,20 +11,8 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven {
-            url "https://maven.pkg.github.com/herabarman0/meshnet-lite"
-            credentials {
-                username "herabarman0"
-                password([
-                    System.getenv("GH_PACKAGES_TOKEN"),
-                    providers.gradleProperty("gprToken").orNull,
-                    System.getenv("GITHUB_TOKEN")
-                ].find { it != null && !it.trim().isEmpty() })
-            }
-        }
-        maven { url "https://jitpack.io" }
     }
 }
 
 rootProject.name = "MeshNet"
-include(":app")
+include(":core", ":kit", ":android-kit", ":app")

@@ -22,6 +22,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.herabarman.meshnet.R;
 import com.herabarman.meshnet.core.MeshEngineManager;
+import com.herabarman.meshnet.kit.MeshClient;
 import com.herabarman.meshnet.ui.adapter.PeerAdapter;
 
 public class PeersFragment extends Fragment {
@@ -59,8 +60,8 @@ public class PeersFragment extends Fragment {
                     .setPositiveButton(android.R.string.ok, (d, w) -> {
                         String card = et.getText().toString().trim();
                         if (!card.isEmpty()) {
-                            engine.addContactCard(card);
-                            Toast.makeText(requireContext(), R.string.toast_contact_added, Toast.LENGTH_SHORT).show();
+                            MeshClient.ContactResult res = engine.addContactCard(card);
+                            Toast.makeText(requireContext(), "Contact: " + res, Toast.LENGTH_SHORT).show();
                         }
                     })
                     .setNegativeButton(android.R.string.cancel, null)

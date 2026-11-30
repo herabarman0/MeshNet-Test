@@ -75,11 +75,44 @@
             android:text="@string/label_no_sightings"
             android:textColor="@color/mesh_text_secondary" />
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_toggle_hotspot"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="অফলাইন হটস্পট" />
+
+            <Button
+                android:id="@+id/btn_battery_exempt"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:text="ব্যাটারি ছাড়" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_hotspot_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingVertical="4dp"
+            android:text="হটস্পট বন্ধ"
+            android:textColor="@color/mesh_text_secondary"
+            android:textSize="12sp" />
+
         <Button
             android:id="@+id/btn_voice_self_test"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="10dp"
             android:text="VoiceKit Self-Test চালান" />
 
         <TextView
@@ -91,10 +124,26 @@
             android:textSize="12sp" />
 
         <Button
+            android:id="@+id/btn_engine_benchmark"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="CoreEngine PQ + RS-FEC টেস্ট" />
+
+        <TextView
+            android:id="@+id/tv_engine_benchmark_result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:paddingVertical="4dp"
+            android:textSize="12sp" />
+
+        <Button
             android:id="@+id/btn_refresh_diagnostics"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="10dp"
             android:text="MeshClient Diagnostics রিফ্রেশ" />
 
         <TextView

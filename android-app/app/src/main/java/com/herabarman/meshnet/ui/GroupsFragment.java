@@ -17,9 +17,9 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
-import com.herabarman.meshnet.Groups;
 import com.herabarman.meshnet.R;
 import com.herabarman.meshnet.core.MeshEngineManager;
+import com.herabarman.meshnet.kit.Groups;
 
 import java.util.ArrayList;
 import java.util.List;

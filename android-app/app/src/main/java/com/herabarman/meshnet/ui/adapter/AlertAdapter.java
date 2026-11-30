@@ -59,9 +59,9 @@ public class AlertAdapter extends RecyclerView.Adapter<AlertAdapter.AlertVH> {
 
         void bind(AlertItem item, SimpleDateFormat fmt) {
             String typeLabel = "INFO";
-            if (item.getType() == com.herabarman.meshnet.Alerts.SOS) typeLabel = "SOS";
-            else if (item.getType() == com.herabarman.meshnet.Alerts.WARNING) typeLabel = "WARNING";
-            else if (item.getType() == com.herabarman.meshnet.Alerts.PIN) typeLabel = "PIN";
+            if (item.getType() == com.herabarman.meshnet.kit.Alerts.SOS) typeLabel = "SOS";
+            else if (item.getType() == com.herabarman.meshnet.kit.Alerts.WARNING) typeLabel = "WARNING";
+            else if (item.getType() == com.herabarman.meshnet.kit.Alerts.PIN) typeLabel = "PIN";
 
             tvType.setText(typeLabel + (item.isOfficial() ? " · OFFICIAL" : ""));
             tvText.setText(item.getText());

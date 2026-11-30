@@ -22,7 +22,8 @@ import androidx.fragment.app.Fragment;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.herabarman.meshnet.R;
-import com.herabarman.meshnet.VoiceKit;
+import com.herabarman.meshnet.android.MeshNet;
+import com.herabarman.meshnet.android.VoiceKit;
 import com.herabarman.meshnet.core.MeshEngineManager;
 
 import java.util.ArrayList;
@@ -145,9 +146,17 @@ public class MainActivity extends AppCompatActivity {
         }
 
         try {
+            String[] meshPerms = MeshNet.requiredPermissions();
+            if (meshPerms != null) {
+                for (String p : meshPerms) {
+                    if (!needed.contains(p)) needed.add(p);
+                }
+            }
             String[] voicePerms = VoiceKit.permissions();
             if (voicePerms != null) {
-                needed.addAll(Arrays.asList(voicePerms));
+                for (String p : voicePerms) {
+                    if (!needed.contains(p)) needed.add(p);
+                }
             }
         } catch (Exception ignored) {}
 

@@ -8,14 +8,23 @@ export interface AndroidFileEntry {
   content: string;
 }
 
-const rawModules = import.meta.glob('/android-app/**/*', {
+const rawModules = import.meta.glob(
+  ['/android-app/**/*', '!/android-app/**/*.jar', '!/android-app/**/build/**'],
+  {
+    query: '?raw',
+    import: 'default',
+    eager: true,
+  }
+) as Record<string, string>;
+
+const rawWorkflowModules = import.meta.glob('/android-app/.github/**/*', {
   query: '?raw',
   import: 'default',
   eager: true,
 }) as Record<string, string>;
 
-const rawWorkflowModules = import.meta.glob('/android-app/.github/**/*', {
-  query: '?raw',
+const binaryJarModules = import.meta.glob('/android-app/**/*.jar', {
+  query: '?url',
   import: 'default',
   eager: true,
 }) as Record<string, string>;
@@ -55,10 +64,20 @@ export async function downloadAndroidProjectZip(): Promise<void> {
   if (!root) return;
 
   for (const file of androidProjectFiles) {
-    root.file(file.path, file.content);
+    const isExecutable = file.path === 'gradlew';
+    root.file(file.path, file.content, isExecutable ? { unixPermissions: '755' } : undefined);
   }
 
-  const blob = await zip.generateAsync({ type: 'blob' });
+  for (const [fullPath, assetUrl] of Object.entries(binaryJarModules)) {
+    const cleanPath = fullPath.replace(/^\/android-app\//, '');
+    const res = await fetch(assetUrl);
+    if (res.ok) {
+      const buf = await res.arrayBuffer();
+      root.file(cleanPath, buf);
+    }
+  }
+
+  const blob = await zip.generateAsync({ type: 'blob', platform: 'UNIX' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

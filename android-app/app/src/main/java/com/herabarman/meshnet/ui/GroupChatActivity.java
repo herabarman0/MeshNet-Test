@@ -12,9 +12,9 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.appbar.MaterialToolbar;
-import com.herabarman.meshnet.Groups;
 import com.herabarman.meshnet.R;
 import com.herabarman.meshnet.core.MeshEngineManager;
+import com.herabarman.meshnet.kit.Groups;
 import com.herabarman.meshnet.model.GroupMessageItem;
 
 import java.text.SimpleDateFormat;

@@ -16,9 +16,9 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.herabarman.meshnet.Alerts;
 import com.herabarman.meshnet.R;
 import com.herabarman.meshnet.core.MeshEngineManager;
+import com.herabarman.meshnet.kit.Alerts;
 import com.herabarman.meshnet.ui.adapter.AlertAdapter;
 
 public class AlertsFragment extends Fragment {
