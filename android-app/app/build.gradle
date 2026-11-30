@@ -21,6 +21,12 @@ android {
 
     signingConfigs {
         debug {
+            if (hasCustomReleaseKeystore) {
+                storeFile file(customStorePath)
+                storePassword System.getenv("RELEASE_STORE_PASSWORD") ?: "meshnet"
+                keyAlias System.getenv("RELEASE_KEY_ALIAS") ?: "meshnet"
+                keyPassword System.getenv("RELEASE_KEY_PASSWORD") ?: "meshnet"
+            }
             enableV1Signing = true
             enableV2Signing = true
         }

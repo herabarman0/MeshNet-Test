@@ -60,23 +60,37 @@ jobs:
           key: meshnet-keystore-v2-${{ github.repository }}
 
       - name: Prepare consistent signing keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          SECRET_STORE_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          SECRET_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          SECRET_KEY_PASS: ${{ secrets.KEY_PASSWORD }}
         run: |
           mkdir -p "$HOME/.android/meshnet-ci-keys"
           KEYSTORE_PATH="$HOME/.android/meshnet-ci-keys/meshnet-release.jks"
-          PASS="meshnet-ci-release"
-          if [ ! -f "$KEYSTORE_PATH" ]; then
-            keytool -genkeypair -noprompt \
-              -keystore "$KEYSTORE_PATH" \
-              -storepass "$PASS" \
-              -keypass "$PASS" \
-              -alias meshnet \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -dname "CN=MeshNet, OU=Mobile, O=MeshNet, L=Dhaka, ST=Dhaka, C=BD"
+          if [ -n "${KEYSTORE_BASE64:-}" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+            STORE_PASS="${SECRET_STORE_PASS:-meshnet}"
+            KEY_ALIAS="${SECRET_KEY_ALIAS:-meshnet}"
+            KEY_PASS="${SECRET_KEY_PASS:-$STORE_PASS}"
+          else
+            STORE_PASS="meshnet-ci-release"
+            KEY_ALIAS="meshnet"
+            KEY_PASS="meshnet-ci-release"
+            if [ ! -f "$KEYSTORE_PATH" ]; then
+              keytool -genkeypair -noprompt \
+                -keystore "$KEYSTORE_PATH" \
+                -storepass "$STORE_PASS" \
+                -keypass "$KEY_PASS" \
+                -alias "$KEY_ALIAS" \
+                -keyalg RSA -keysize 2048 -validity 10000 \
+                -dname "CN=MeshNet, OU=Mobile, O=MeshNet, L=Dhaka, ST=Dhaka, C=BD"
+            fi
           fi
           echo "RELEASE_STORE_FILE=$KEYSTORE_PATH" >> "$GITHUB_ENV"
-          echo "RELEASE_STORE_PASSWORD=$PASS" >> "$GITHUB_ENV"
-          echo "RELEASE_KEY_ALIAS=meshnet" >> "$GITHUB_ENV"
-          echo "RELEASE_KEY_PASSWORD=$PASS" >> "$GITHUB_ENV"
+          echo "RELEASE_STORE_PASSWORD=$STORE_PASS" >> "$GITHUB_ENV"
+          echo "RELEASE_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+          echo "RELEASE_KEY_PASSWORD=$KEY_PASS" >> "$GITHUB_ENV"
 
       - name: Build ${{ matrix.variant }} APK
         working-directory: ${{ steps.project.outputs.dir }}
