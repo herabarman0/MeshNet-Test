@@ -115,8 +115,12 @@ public class GroupChatActivity extends AppCompatActivity {
                     String peer = etPeer.getText().toString().trim();
                     Groups g = engine.groups();
                     if (!peer.isEmpty() && g != null) {
-                        g.addMember(groupId, peer);
-                        Toast.makeText(this, R.string.toast_member_added, Toast.LENGTH_SHORT).show();
+                        try {
+                            g.addMember(groupId, peer);
+                            Toast.makeText(this, R.string.toast_member_added, Toast.LENGTH_SHORT).show();
+                        } catch (IllegalStateException ex) {
+                            Toast.makeText(this, ex.getMessage(), Toast.LENGTH_LONG).show();
+                        }
                     }
                 })
                 .setNegativeButton(android.R.string.cancel, null)

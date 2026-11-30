@@ -23,7 +23,6 @@ import com.herabarman.meshnet.kit.Groups;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
 public class GroupsFragment extends Fragment {
 
@@ -63,7 +62,7 @@ public class GroupsFragment extends Fragment {
         Groups g = MeshEngineManager.getInstance().groups();
         groupIds.clear();
         if (g != null) {
-            Set<String> ids = g.groupIds();
+            List<String> ids = g.groupIds();
             if (ids != null) groupIds.addAll(ids);
         }
         listAdapter.notifyDataSetChanged();
